@@ -1,0 +1,48 @@
+{
+  "name": "bluesail-costa-brava",
+  "version": "2.0.0",
+  "description": "Bluesail Costa Brava — Catamaran tours, private charters & VIP boat parties. Modular, accessible, multi-language.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint:js": "eslint src/assets/js --max-warnings 0",
+    "lint:css": "stylelint src/assets/css",
+    "test:a11y": "pa11y-ci --config .pa11yci.json",
+    "test:lighthouse": "lighthouse-ci autorun",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "bluesail",
+    "costa-brava",
+    "catamaran",
+    "charter",
+    "boat-party",
+    "webgl",
+    "threejs",
+    "accessible"
+  ],
+  "author": "BELENTANI",
+  "license": "MIT",
+  "devDependencies": {
+    "@lhci/cli": "^0.12.0",
+    "eslint": "^8.56.0",
+    "pa11y-ci": "^2.3.3",
+    "rollup-plugin-visualizer": "^5.12.0",
+    "stylelint": "^16.0.0",
+    "stylelint-config-standard": "^36.0.0",
+    "vite": "^5.0.0",
+    "vite-plugin-compression": "^0.5.1",
+    "vite-plugin-pwa": "^0.20.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "idb": "^8.0.4",
+    "three": "^0.187.0"
+  }
+}

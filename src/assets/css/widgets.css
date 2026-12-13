@@ -1,0 +1,1106 @@
+/* ===========================================================================
+   Bluesail Costa Brava — Widget layer
+   Shared visual language for weather, loyalty, chat and Núria surfaces.
+   ========================================================================== */
+
+.header-glass {
+  background-color: rgb(248 246 241 / 88%);
+  backdrop-filter: blur(16px);
+}
+
+.hero-title,
+.hero-lead {
+  color: var(--color-white);
+}
+
+.hero-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-8);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.hero-fallback-content {
+  position: absolute;
+  right: var(--space-6);
+  bottom: 12rem;
+  max-width: 13rem;
+  color: rgb(255 255 255 / 80%);
+  pointer-events: none;
+  text-align: right;
+}
+
+.hero-fallback-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 0 var(--space-2) auto;
+  color: rgb(6 182 212 / 60%);
+}
+
+.hero-fallback-content p {
+  font-size: var(--font-size-fluid-sm);
+}
+
+.hero-fallback-content .hero-fallback-note {
+  margin: 0;
+  color: rgb(255 255 255 / 52%);
+  font-size: var(--font-size-fluid-xs);
+}
+
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.nav-link,
+.nav-link-button {
+  color: var(--text-main);
+  font-size: var(--font-size-fluid-xs);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.nav-link-button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-link:hover,
+.nav-link-button:hover {
+  color: var(--accent-1);
+}
+
+.mobile-toggle {
+  display: none;
+}
+
+.widget-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+.ops-section {
+  margin-bottom: var(--space-6);
+}
+
+.ops-section h3 {
+  margin: 0 0 var(--space-3);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-fluid-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ops-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.ops-section-heading h3 {
+  margin-bottom: 0;
+}
+
+.ops-section-heading > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ops-maintenance-grid label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-3);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-subtle);
+  font-size: var(--font-size-fluid-xs);
+}
+
+.ops-maintenance-grid input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-coral-vip);
+}
+
+@media (width >= 900px) {
+  .widget-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.widget-panel {
+  min-width: 0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-3xl);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(var(--space-5), 3vw, var(--space-8));
+}
+
+.widget-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.widget-panel__eyebrow,
+.weather-widget__updated,
+.weather-detail .detail-label,
+.forecast-time,
+.forecast-precip,
+.forecast-wind,
+.loyalty-points-label,
+.loyalty-history__item,
+.chat-widget__agent-status {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-fluid-xs);
+  letter-spacing: 0.04em;
+}
+
+.widget-panel__title,
+.weather-widget__title,
+.loyalty-program h3,
+.chat-widget__agent-name {
+  color: var(--text-main);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-fluid-2xl);
+  line-height: 1.1;
+}
+
+.weather-widget {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.weather-widget__header,
+.weather-widget__current,
+.weather-widget__forecast,
+.weather-widget__tides {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.weather-widget__header {
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-line);
+}
+
+.weather-widget__updated {
+  max-width: 12rem;
+  text-align: right;
+}
+
+.weather-widget__notice {
+  margin: calc(var(--space-5) * -1) 0 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-fluid-xs);
+}
+
+.weather-widget__current {
+  align-items: stretch;
+  flex-direction: column;
+}
+
+@media (width >= 560px) {
+  .weather-widget__current {
+    flex-direction: row;
+  }
+}
+
+.weather-main {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  column-gap: var(--space-4);
+  min-width: 9rem;
+  padding: var(--space-5);
+  border-radius: var(--radius-2xl);
+  background: linear-gradient(135deg, rgb(6 19 36 / 100%), rgb(14 116 144 / 88%));
+  color: var(--color-white);
+}
+
+.weather-icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  grid-row: span 2;
+  color: var(--color-cyan-med);
+}
+
+.weather-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.weather-temp {
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem;
+}
+
+.temp-value {
+  font-family: var(--font-mono);
+  font-size: clamp(2.2rem, 8vw, 3.8rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.temp-unit {
+  color: rgb(255 255 255 / 70%);
+  font-family: var(--font-mono);
+}
+
+.weather-desc,
+.weather-feels {
+  grid-column: 2;
+  margin: 0;
+  color: rgb(255 255 255 / 80%);
+  font-size: var(--font-size-fluid-xs);
+}
+
+.weather-feels {
+  margin-top: var(--space-1);
+  color: rgb(255 255 255 / 60%);
+}
+
+.weather-details {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.weather-detail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-subtle);
+}
+
+.detail-icon {
+  display: grid;
+  width: 1.15rem;
+  height: 1.15rem;
+  grid-row: span 2;
+  place-items: center;
+  color: var(--accent-1);
+}
+
+.detail-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.detail-value {
+  overflow: hidden;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-fluid-xs);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uv-level {
+  display: inline-block;
+  margin-left: 0.25rem;
+  color: var(--accent-brass);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+}
+
+.weather-widget__forecast,
+.weather-widget__tides {
+  flex-direction: column;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-line);
+}
+
+.weather-widget__forecast-title,
+.weather-widget__tides-title,
+.loyalty-program h4 {
+  margin: 0;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-fluid-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.weather-forecast__list,
+.weather-tides__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+  overflow-x: auto;
+}
+
+.weather-forecast__item,
+.weather-tide {
+  display: grid;
+  min-width: 5.2rem;
+  gap: 0.25rem;
+  padding: var(--space-3);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-subtle);
+  text-align: center;
+}
+
+.forecast-icon {
+  width: 1.7rem;
+  height: 1.7rem;
+  margin: 0 auto;
+}
+
+.forecast-temp,
+.tide-time,
+.tide-height {
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-fluid-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.weather-tides__list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tide-type {
+  color: var(--accent-1);
+  font-size: var(--font-size-fluid-xs);
+}
+
+.tide-type--low {
+  color: var(--accent-brass);
+}
+
+.weather-widget__refresh {
+  align-self: flex-start;
+}
+
+.weather-widget__refresh svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.weather-widget__refresh .spin {
+  animation: widget-spin 0.9s linear infinite;
+}
+
+.weather-widget--fallback {
+  min-height: 12rem;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.weather-fallback__message {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.loyalty-program {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.loyalty-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-line);
+}
+
+.loyalty-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 65%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-full);
+  color: var(--color-white);
+  font-size: var(--font-size-fluid-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.loyalty-tier-icon {
+  font-size: 1.1rem;
+}
+
+.loyalty-tier-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.loyalty-points {
+  display: grid;
+  justify-items: end;
+}
+
+.loyalty-points-value {
+  color: var(--accent-brass);
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.loyalty-progress {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.loyalty-progress__bar {
+  height: 0.65rem;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-subtle);
+}
+
+.loyalty-progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width var(--transition-base);
+}
+
+.loyalty-progress__labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: var(--font-size-fluid-xs);
+}
+
+.loyalty-benefits,
+.loyalty-next-tier,
+.loyalty-referral,
+.loyalty-history {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-line);
+}
+
+.loyalty-benefits__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loyalty-benefits__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--font-size-fluid-sm);
+}
+
+.loyalty-benefits__list svg {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.15rem;
+  color: var(--accent-1);
+}
+
+.loyalty-next-tier p,
+.loyalty-referral p {
+  margin: var(--space-2) 0 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-fluid-sm);
+}
+
+.loyalty-referral__code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--accent-brass);
+  border-radius: var(--radius-xl);
+  background-color: rgb(184 147 90 / 8%);
+}
+
+.loyalty-referral__code code {
+  color: var(--accent-brass);
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em;
+}
+
+.loyalty-referral__code svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.loyalty-history summary {
+  cursor: pointer;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-fluid-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.loyalty-history__list {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.loyalty-history__item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.history-reason {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-points.positive {
+  color: #15803d;
+}
+
+.history-points.negative {
+  color: var(--color-coral-vip);
+}
+
+.history-balance {
+  grid-column: 2 / -1;
+  opacity: 0.75;
+}
+
+.loyalty-toast {
+  position: fixed;
+  z-index: 80;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  max-width: min(22rem, calc(100vw - 2rem));
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--accent-brass);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--text-main);
+}
+
+.loyalty-toast--tier-upgrade,
+.loyalty-toast--points {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.loyalty-toast__points {
+  color: #15803d;
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.chat-widget {
+  position: fixed;
+  z-index: 70;
+  right: max(var(--space-4), env(safe-area-inset-right));
+  bottom: max(var(--space-4), env(safe-area-inset-bottom));
+}
+
+.chat-widget__trigger {
+  position: relative;
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border: 1px solid var(--color-cyan-med);
+  border-radius: 50%;
+  background-color: var(--color-navy);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-white);
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.chat-widget__trigger:hover {
+  transform: translateY(-2px);
+  background-color: var(--accent-1);
+}
+
+.chat-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.chat-status {
+  position: absolute;
+  right: 0.15rem;
+  bottom: 0.15rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--color-navy);
+  border-radius: 50%;
+  background-color: var(--text-muted);
+}
+
+.chat-status.online {
+  background-color: #22c55e;
+}
+
+.chat-badge {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  display: grid;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--color-coral-vip);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.chat-widget__window {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--space-3));
+  display: grid;
+  width: min(23rem, calc(100vw - 2rem));
+  max-height: min(38rem, calc(100vh - 7rem));
+  overflow: hidden;
+  grid-template-rows: auto minmax(12rem, 1fr) auto auto;
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-2xl);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-xl);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.5rem) scale(0.98);
+  transform-origin: bottom right;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.chat-widget__window.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.chat-widget__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.chat-widget__agent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.chat-widget__avatar,
+.chat-message__avatar {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--accent-1);
+  color: var(--color-white);
+}
+
+.chat-widget__avatar svg,
+.chat-message__avatar svg {
+  width: 70%;
+  height: 70%;
+}
+
+.chat-widget__agent-name {
+  display: block;
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-fluid-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.chat-widget__agent-status.online {
+  color: #86efac;
+}
+
+.chat-widget__agent-status.offline {
+  color: rgb(255 255 255 / 65%);
+}
+
+.chat-widget__close {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.chat-widget__close svg,
+.chat-widget__send svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.chat-widget__messages {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  overflow: auto;
+  padding: var(--space-4);
+  background-color: var(--bg-subtle);
+}
+
+.chat-message {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  max-width: 90%;
+}
+
+.chat-message--user {
+  justify-self: end;
+}
+
+.chat-message__avatar {
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.chat-message__content {
+  padding: var(--space-3);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.chat-message--user .chat-message__content {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.chat-message__sender,
+.chat-message__time {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.chat-message--user .chat-message__time {
+  color: rgb(255 255 255 / 60%);
+}
+
+.chat-message__text {
+  font-size: var(--font-size-fluid-sm);
+  line-height: 1.45;
+}
+
+.chat-message__options,
+.chat-widget__quick-actions {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.chat-option-btn,
+.chat-quick-action {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--accent-1);
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--accent-1);
+  cursor: pointer;
+  font-size: var(--font-size-fluid-xs);
+  text-align: left;
+}
+
+.chat-option-btn:hover,
+.chat-quick-action:hover {
+  background-color: rgb(14 116 144 / 10%);
+}
+
+.chat-widget__typing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4) var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--font-size-fluid-xs);
+}
+
+.typing-indicator {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.typing-indicator span {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background-color: var(--accent-1);
+  animation: widget-pulse 1.2s ease-in-out infinite;
+}
+
+.typing-indicator span:nth-child(2) { animation-delay: 0.15s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.3s; }
+
+.chat-widget__input {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-top: 1px solid var(--border-line);
+  background-color: var(--bg-surface);
+}
+
+.chat-widget__quick-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chat-quick-action {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-widget__input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chat-widget__input-field {
+  min-width: 0;
+  flex: 1;
+  padding: var(--space-3);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.chat-widget__send {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--accent-1);
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.chat-widget__send:disabled,
+.chat-widget__input-field:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.chat-widget__offline-notice {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.nuria-panel {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 30rem;
+  padding: var(--space-5);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-2xl);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.nuria-panel__header,
+.nuria-panel__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.ai-input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.ai-input-row .form-input {
+  min-width: 0;
+  flex: 1;
+}
+
+.ai-header {
+  gap: var(--space-3);
+}
+
+.ai-avatar {
+  min-width: 0;
+  flex: 1;
+}
+
+.ai-avatar > div {
+  min-width: 0;
+}
+
+.ai-name,
+.ai-subtitle {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-controls {
+  flex: 0 0 auto;
+}
+
+.ai-control-btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.ai-input-row .ai-control-btn,
+.ai-input-row .btn {
+  flex: 0 0 auto;
+}
+
+@media (width < 1100px) {
+  .brand-switcher {
+    display: none;
+  }
+
+  .navlinks {
+    gap: var(--space-2);
+  }
+}
+
+@media (width < 820px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+    order: 2;
+  }
+
+  .mobile-toggle svg {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .lang-selector {
+    order: 3;
+  }
+
+  .navlinks {
+    display: none;
+    width: 100%;
+    order: 4;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-3) 0 var(--space-4);
+    border-top: 1px solid var(--border-line);
+  }
+
+  .navlinks.is-open {
+    display: flex;
+  }
+
+  .nav-link,
+  .nav-link-button,
+  .ops-btn {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-glass {
+    backdrop-filter: none;
+  }
+}
+
+.nuria-panel__log {
+  display: grid;
+  max-height: 18rem;
+  gap: var(--space-3);
+  overflow-y: auto;
+}
+
+@keyframes widget-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes widget-pulse {
+  0%, 80%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  40% {
+    opacity: 1;
+    transform: translateY(-0.15rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-widget__window,
+  .chat-widget__trigger,
+  .loyalty-progress__fill {
+    transition: none;
+  }
+
+  .weather-widget__refresh .spin,
+  .typing-indicator span {
+    animation: none;
+  }
+}

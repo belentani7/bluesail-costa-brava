@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Bluesail Costa Brava — Design Tokens
+   Dual-brand theming (Catamaran / Despedidas) with CSS custom properties
+   ========================================================================== */
+
+:root {
+  /* ===== Base Colors (Catamaran mode - default) ===== */
+  --color-navy: #061324;
+  --color-turquoise: #0E7490;
+  --color-cyan-med: #06B6D4;
+  --color-sand: #F8F6F1;
+  --color-brass: #B8935A;
+  --color-white: #FFF;
+
+  /* Semantic mappings (Catamaran mode) */
+  --bg-page: var(--color-sand);
+  --bg-surface: var(--color-white);
+  --bg-subtle: #EFECE4;
+  --text-main: var(--color-navy);
+  --text-muted: #475569;
+  --accent-1: var(--color-turquoise);
+  --accent-2: var(--color-cyan-med);
+  --accent-brass: var(--color-brass);
+  --border-line: rgb(6 19 36 / 12%);
+  --border-focus: var(--color-turquoise);
+
+  /* VIP accent colors (used in Despedidas mode) */
+  --color-coral-vip: #E11D48;
+  --color-amber-vip: #F59E0B;
+  --color-magenta-vip: #D946EF;
+
+  /* ===== Typography ===== */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, sfmono-regular, monospace;
+  --font-size-fluid-xs: clamp(0.6875rem, 0.65rem + 0.1875vw, 0.75rem);
+  --font-size-fluid-sm: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --font-size-fluid-base: clamp(0.875rem, 0.825rem + 0.25vw, 1rem);
+  --font-size-fluid-lg: clamp(1rem, 0.925rem + 0.375vw, 1.125rem);
+  --font-size-fluid-xl: clamp(1.125rem, 1.025rem + 0.5vw, 1.25rem);
+  --font-size-fluid-2xl: clamp(1.375rem, 1.2rem + 0.875vw, 1.75rem);
+  --font-size-fluid-3xl: clamp(1.75rem, 1.5rem + 1.25vw, 2.5rem);
+  --font-size-fluid-4xl: clamp(2.25rem, 1.875rem + 1.875vw, 3.5rem);
+  --font-size-fluid-5xl: clamp(3rem, 2.5rem + 2.5vw, 4.5rem);
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.04;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.6;
+  --line-height-relaxed: 1.75;
+
+  /* ===== Spacing Scale ===== */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* ===== Layout ===== */
+  --container-max: 80rem; /* 1280px */
+  --container-padding: 1rem;
+  --header-height: 4rem; /* 64px */
+
+  /* ===== Border Radius ===== */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-full: 9999px;
+
+  /* ===== Shadows ===== */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 5%);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 10%), 0 8px 10px -6px rgb(0 0 0 / 10%);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 25%);
+
+  /* ===== Transitions ===== */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+  --transition-theme: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ===== Z-Index ===== */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+  --z-fixed: 700;
+
+  /* ===== Motion ===== */
+  --motion-reduce: 0.01ms;
+}
+
+/* ===== Despedidas Mode (Dark/VIP Theme) ===== */
+
+body.mode-despedidas {
+  --bg-page: var(--color-navy);
+  --bg-surface: #0C1F38;
+  --bg-subtle: #122A4A;
+  --text-main: var(--color-sand);
+  --text-muted: #94A3B8;
+  --accent-1: var(--color-coral-vip);
+  --accent-2: var(--color-amber-vip);
+  --accent-brass: var(--color-magenta-vip);
+  --border-line: rgb(255 255 255 / 14%);
+  --border-focus: var(--color-coral-vip);
+}
+
+/* ===== Header Glass Effect ===== */
+
+body:not(.mode-despedidas) .header-glass {
+  background: rgb(248 246 241 / 88%);
+  backdrop-filter: blur(16px);
+  border-color: rgb(6 19 36 / 10%);
+}
+
+body.mode-despedidas .header-glass {
+  background: rgb(6 19 36 / 85%);
+  backdrop-filter: blur(16px);
+  border-color: rgb(225 29 72 / 28%);
+}
+
+/* ===== HUD Glass ===== */
+
+.hud-glass {
+  background: rgb(6 19 36 / 62%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgb(255 255 255 / 16%);
+}
+
+/* ===== Card Surfaces ===== */
+
+.card-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border-line);
+  transition: background-color var(--transition-theme), border-color var(--transition-theme), transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card-subtle {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-line);
+  transition: background-color var(--transition-theme), border-color var(--transition-theme);
+}
+
+/* ===== Reduced Motion ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: var(--motion-reduce);
+    --transition-base: var(--motion-reduce);
+    --transition-slow: var(--motion-reduce);
+    --transition-theme: var(--motion-reduce);
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: var(--motion-reduce) !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: var(--motion-reduce) !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card-surface,
+  .card-subtle,
+  .hud-glass {
+    transition: none !important;
+  }
+}
+
+/* ===== Focus Visible ===== */
+
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* ===== Selection ===== */
+
+::selection {
+  background-color: var(--accent-1);
+  color: var(--color-white);
+}
+
+/* ===== Scrollbar ===== */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(100 116 139 / 35%);
+  border-radius: var(--radius-full);
+}
+
+/* ===== Print ===== */
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #boarding-pass-card,
+  #boarding-pass-card * {
+    visibility: visible !important;
+  }
+
+  #boarding-pass-card {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    background: #FFF !important;
+    color: #061324 !important;
+    border: 2px solid #061324 !important;
+    padding: 1.75rem !important;
+    z-index: 9999 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

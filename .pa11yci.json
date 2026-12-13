@@ -1,0 +1,21 @@
+{
+  "defaults": {
+    "standard": "WCAG2AA",
+    "level": "A,AA",
+    "timeout": 30000,
+    "wait": 1000,
+    "headers": {
+      "User-Agent": "pa11y/6.2.0 (accessibility testing)"
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "urls": [
+    "http://localhost:3000/",
+    "http://localhost:3000/?lang=EN",
+    "http://localhost:3000/?lang=FR",
+    "http://localhost:3000/?lang=DE"
+  ]
+}

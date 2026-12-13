@@ -1,0 +1,418 @@
+{
+  "brand": {
+    "name": "BLUESAIL",
+    "domains": {
+      "catamaran": "catamaran-costabrava.com",
+      "despedidas": "despedidascostabrava.com"
+    },
+    "tagline": "Costa Brava · Blanes · Fenals · Lloret · Tossa de Mar"
+  },
+  "brandModes": {
+    "catamaran": "Catamarán Costa Brava",
+    "despedidas": "Despedidas Costa Brava"
+  },
+  "nav": {
+    "ctaNuria": "Asistente IA Núria",
+    "partnerLabel": "El Racó de la Patricia",
+    "opsLabel": "Lluís Ops"
+  },
+  "hero": {
+    "badge": "MAXI CATAMARÁN SENSATION · 24M · 146 PLAZAS",
+    "title": "Travesías a vela por las calas turquesa de la Costa Brava",
+    "lead": "Embarca en Blanes, Fenals, Lloret o Tossa de Mar a bordo del Maxi Catamarán Sensation. Redes suspendidas sobre el mar, tobogán acuático en popa, barbacoa mediterránea y fondeo en calas cristalinas.",
+    "primaryCta": "Reservar Plaza · 48€ Adulto / 22€ Niño",
+    "nuriaCta": "Asistente IA Núria",
+    "threeDTip": "Arrastra para rotar el catamarán 360° · Pasa el cursor sobre el mar para crear estelas",
+    "cameras": {
+      "aerial": "Vista Aérea Costa Brava",
+      "bow": "Redes de Proa & Solárium",
+      "deck": "Cubierta, Bar & Tobogán",
+      "rigging": "Puente & Velamen"
+    }
+  },
+  "gallery": {
+    "title": "Navegación Real & Ambiente a Bordo",
+    "filters": {
+      "all": "Todas (6)",
+      "exterior": "Exterior & Calas",
+      "onboard": "Ambiente a Bordo"
+    }
+  },
+  "fleet": {
+    "title": "4 Embarcaciones para cada Travesía o Celebración",
+    "subtitle": "Desde salidas compartidas en nuestro buque insignia de 24 metros hasta charters privados exclusivos para despedidas y expediciones rápidas a las cuevas marinas de Tossa de Mar.",
+    "vessels": {
+      "sensation": {
+        "name": "Maxi Catamarán \"Sensation\"",
+        "specs": "24M · 146 PLAZAS",
+        "badge": "INSIGNIA",
+        "description": "Salidas compartidas desde Blanes, Fenals, Lloret y Tossa. Incluye barbacoa a bordo, bebidas, música DJ, colchonetas, redes en proa y tobogán acuático.",
+        "prices": {
+          "adult": "48,00 €",
+          "child": "22,00 €",
+          "infant": "Gratis (0 €)"
+        },
+        "cta": "Seleccionar Sensation"
+      },
+      "vip22": {
+        "name": "Catamarán \"Sensation VIP 22\"",
+        "specs": "14M · 22 PLAZAS",
+        "badge": "CHARTER VIP",
+        "description": "Charter privado exclusivo para grupos y despedidas de soltero/a. Patrón profesional, equipo de sonido Bluetooth/DJ, fondeo privado y opción de catering BBQ o tofu.",
+        "prices": {
+          "capacity": "22 personas",
+          "charter": "Desde 1.290 €",
+          "included": "Patrón & combustible incluidos"
+        },
+        "cta": "Reservar Charter VIP 22"
+      },
+      "horizon25": {
+        "name": "\"Costa Brava Horizon 25\"",
+        "specs": "15.5M · 25 PLAZAS",
+        "badge": "PREMIUM",
+        "description": "Charter privado de gran manga con patrón, copa de cava de bienvenida, tablas de paddle surf, equipo snorkel y servicio de catering mediterráneo a bordo.",
+        "prices": {
+          "capacity": "25 personas",
+          "charter": "Desde 1.550 €",
+          "included": "Cava & Paddle Surf incluidos"
+        },
+        "cta": "Reservar Horizon 25"
+      },
+      "speedboat": {
+        "name": "Speed Boat \"Cuevas de Tossa\"",
+        "specs": "9.5M · 12 PLAZAS",
+        "badge": "CUEVAS TOSSA",
+        "description": "Excursión rápida adentrándonos en las grutas y cuevas marinas de Tossa de Mar, Cala Bona y acantilados escarpados con parada de baño cristalino.",
+        "prices": {
+          "capacity": "12 personas",
+          "charter": "350,00 €",
+          "port": "Tossa de Mar"
+        },
+        "cta": "Reservar Speed Boat 350€"
+      }
+    }
+  },
+  "deckPlan": {
+    "title": "Plano de Cubierta Interactivo — Sensation 24m",
+    "subtitle": "Haz clic en cualquiera de las 5 zonas de cubierta para inspeccionar su equipamiento y sincronizar la cámara 3D superior.",
+    "specs": "ARQUITECTURA NAVAL · ESLORA 24M · MANGA 11M",
+    "zones": {
+      "1": {
+        "badge": "ZONA 01 · SOLÁRIUM SOBRE EL MAR",
+        "title": "1. Redes de Proa & Solárium",
+        "description": "Dos amplias redes náuticas tensadas entre los cascos gemelos a escasos centímetros del agua turquesa, acompañadas de colchonetas solárium de alta densidad para navegar sintiendo la brisa del Mediterráneo.",
+        "spec": "Superficie: 34 m² · Vista 270°",
+        "camera": "bow"
+      },
+      "2": {
+        "badge": "ZONA 02 · HOSTELERÍA & GALLEY",
+        "title": "2. Barra Central & Barbacoa",
+        "description": "Barra central con servicio continuo de refrescos, sangría, cerveza y combinados, equipada con parrillas marinas para nuestra barbacoa mediterránea y brochetas veganas de tofu marinado.",
+        "spec": "Servicio continuo · Menús especiales 48h",
+        "camera": "deck"
+      },
+      "3": {
+        "badge": "ZONA 03 · SONIDO & AMBIENTE VIP",
+        "title": "3. Pista DJ & Sonido",
+        "description": "Cabina DJ elevada con sistema de sonido marino de alta fidelidad e iluminación LED perimetral programable para sesiones Sunset Party y despedidas exclusivas.",
+        "spec": "Audio marino 4.000W · LEDs RGBW",
+        "camera": "deck"
+      },
+      "4": {
+        "badge": "ZONA 04 · CONFORT & SERVICIOS",
+        "title": "4. Salón Cubierto & Aseos",
+        "description": "Zona sombreada protegida del sol con bancos ergonómicos, guardarropa para grupos y aseos completos separados en ambos cascos del catamarán.",
+        "spec": "Sombra integral · 2 aseos completos",
+        "camera": "rigging"
+      },
+      "5": {
+        "badge": "ZONA 05 · DIVERSIÓN EN FONDEO",
+        "title": "5. Tobogán Acuático de Popa",
+        "description": "Tobogán acuático integrado en popa y escaleras hidráulicas de baño directo al mar durante las paradas de fondeo en calas cristalinas de la Costa Brava.",
+        "spec": "Acceso directo al agua · Chalecos y snorkel",
+        "camera": "deck"
+      }
+    }
+  },
+  "ports": {
+    "title": "4 Puntos Oficiales de Embarque en Playa y Puerto",
+    "subtitle": "CARTOGRAFÍA DE EMBARQUE · COSTA BRAVA SUR",
+    "ports": {
+      "blanes": {
+        "title": "Blanes — Playa de S'Abanell",
+        "spot": "Frente Hotel Blaumar / Sa Palomera",
+        "gps": "41°40'18\"N 2°47'36\"E",
+        "hours": "Salidas 10:30 · 14:30 · 18:30"
+      },
+      "fenals": {
+        "title": "Platja de Fenals (Lloret de Mar)",
+        "spot": "Zona embarque marítimo Fenals Centro",
+        "gps": "41°41'44\"N 2°49'52\"E",
+        "hours": "Salidas 10:45 · 14:45 · 18:30"
+      },
+      "lloret": {
+        "title": "Lloret de Mar — Playa Grande",
+        "spot": "Frente Paseo Verdaguer / Museu del Mar",
+        "gps": "41°41'54\"N 2°50'55\"E",
+        "hours": "Salidas 11:00 · 15:00 · 18:30"
+      },
+      "tossa": {
+        "title": "Tossa de Mar — Playa Gran",
+        "spot": "A los pies de la Vila Vella amurallada",
+        "gps": "41°43'12\"N 2°56'02\"E",
+        "hours": "Catamarán & Speed Boat Cuevas"
+      }
+    }
+  },
+  "booking": {
+    "title": "Configura tu Travesía y Carta de Embarque Oficial",
+    "subtitle": "CENTRAL INTELIGENTE DE RESERVAS · FAREHARBOR & HELISOCODE",
+    "steps": {
+      "vessel": "1. Embarcación",
+      "port": "2. Puerto de Embarque",
+      "date": "3. Fecha de Salida",
+      "slot": "4. Franja Horaria",
+      "passengers": "5. Pasajeros & Aforo Homologado",
+      "vegan": "6. Opción Gastronómica · Menú Vegano de Tofu (Antelación 48h)",
+      "extras": "7. Extras Experienciales & Grupos",
+      "holder": "Titular / Coordinador Grupo",
+      "contact": "Email o Teléfono WhatsApp"
+    },
+    "vessels": {
+      "sensation": "Maxi Catamarán \"Sensation\" (48€ Ad / 22€ Ni)",
+      "vip22": "Privado \"Sensation VIP 22\" (1.290€)",
+      "horizon25": "Privado \"Horizon 25\" (1.550€)",
+      "speedboat": "Speed Boat \"Cuevas de Tossa\" (350€)"
+    },
+    "ports": {
+      "blanes": "Blanes — Playa de S'Abanell",
+      "fenals": "Platja de Fenals (Lloret de Mar)",
+      "lloret": "Lloret de Mar — Playa Grande",
+      "tossa": "Tossa de Mar — Playa Gran"
+    },
+    "slots": {
+      "10:30": "10:30 · Mañana Calas & BBQ (3.5h)",
+      "14:30": "14:30 · Tarde Mediterránea (3h)",
+      "18:30": "18:30 · Sunset VIP & DJ Set (2.5h)"
+    },
+    "passengers": {
+      "adults": "Adultos",
+      "children": "Niños",
+      "infants": "Bebés",
+      "adultsDesc": "+12 años",
+      "childrenDesc": "4 – 12 años",
+      "infantsDesc": "<4 años (Gratis)"
+    },
+    "vegan": {
+      "description": "Brochetas de tofu marinado a las hierbas mediterráneas y verduras a la brasa (sin coste extra, requiere pedido mínimo 48h antes de zarpar).",
+      "alert": "Aviso Automático de Cocina (Regla 48h): Faltan menos de 48 horas para la salida seleccionada. Hemos bloqueado el extra de tofu marinado para garantizar la trazabilidad fresca, pero puedes completar tu reserva estándar ahora mismo."
+    },
+    "extras": {
+      "openbar": { "label": "Barra Libre Premium", "desc": "Combinados, sangría cava & cerveza", "price": "+18€/pax" },
+      "vippack": { "label": "Pack Novio/a VIP", "desc": "Botella cava Magnum + zona reservada", "price": "+95€" },
+      "bus": { "label": "Bus Grupo Costa Brava", "desc": "Traslado ida/vuelta hotel o punto encuentro", "price": "+14€/pax" },
+      "drone": { "label": "Reportaje Dron 4K", "desc": "Vídeo editado aéreo de la travesía", "price": "+120€" }
+    },
+    "placeholders": {
+      "holder": "Ej. Laura Martínez / Despedida Carlos",
+      "contact": "laura@email.com · +34 600..."
+    },
+    "ctas": {
+      "direct": "Confirmar & Emitir Carta de Embarque",
+      "gateway": "Pasarela FareHarbor / Helisocode"
+    },
+    "summary": {
+      "title": "DESGLOSE FINANCIERO EN VIVO",
+      "vat": "IVA INCL.",
+      "rows": {
+        "portTime": "Puerto & Turno",
+        "date": "Fecha de salida",
+        "pax": "Pasaje",
+        "food": "Gastronomía",
+        "extras": "Extras seleccionados",
+        "partner": "Descuento El Racó de la Patricia (-10%)"
+      },
+      "total": "TOTAL TRAVESÍA",
+      "whatsapp": "Consultar directamente por WhatsApp a Capitanía"
+    },
+    "boardingPass": {
+      "title": "CARTA DE EMBARQUE OFICIAL",
+      "brand": "BLUESAIL COSTA BRAVA",
+      "fields": {
+        "locator": "LOCALIZADOR",
+        "vessel": "EMBARCACIÓN",
+        "port": "PUERTO & HORA",
+        "holder": "TITULAR",
+        "pax": "PASAJE & MENÚ",
+        "channel": "EMISIÓN",
+        "amount": "IMPORTE TOTAL"
+      },
+      "note": "Presentar 25 min antes en el punto de embarque.",
+      "printBtn": "Imprimir Carta"
+    },
+    "alerts": {
+      "maintenance": "Embarcación en Mantenimiento Programado: Capitanía (Lluís Ops) ha bloqueado temporalmente esta unidad. Selecciona otra embarcación.",
+      "charterConflict": "Conflicto de Horario Privado: Ya existe un charter privado confirmado en esa fecha y franja horaria. Prueba otra franja (ej. 14:30 o 18:30).",
+      "capacityMax": "Aforo máximo superado: Reduce el número de pasajeros o elige una embarcación de mayor capacidad."
+    }
+  },
+  "modals": {
+    "lightbox": {
+      "close": "Cerrar"
+    },
+    "gateway": {
+      "title": "FareHarbor & Helisocode",
+      "subtitle": "PASARELA DE PAGO & WIDGET EMBED",
+      "fareharbor": {
+        "title": "FAREHARBOR LIGHTFRAME",
+        "desc": "Checkout oficial para plazas individuales en Maxi Catamarán Sensation y Speed Boat Tossa.",
+        "cta": "Pagar con FareHarbor"
+      },
+      "helisocode": {
+        "title": "HELISOCODE · GRUPOS",
+        "desc": "Pasarela de grupos privados, despedidas VIP y bloqueo de fechas con señalización instantánea.",
+        "cta": "Pagar con Helisocode"
+      },
+      "snippet": "// Script-Ready Integration Snippet\n<script src=\"https://fareharbor.com/embeds/api/v1/?autolightframe=yes\"></script>"
+    },
+    "ops": {
+      "title": "Portal Lluís Ops — Control de Flota y Manifiestos",
+      "subtitle": "CAPITANÍA & OPERACIONES EN TIEMPO REAL",
+      "kpis": {
+        "revenue": "INGRESOS CONFIRMADOS",
+        "pax": "PASAJEROS TOTALES",
+        "trips": "SALIDAS ACTIVAS",
+        "tofu": "ALERTAS TOFU 48H"
+      },
+      "maintenance": {
+        "title": "Estado Operativo de Flota (Bloquea reservas en vivo si se activa mantenimiento)",
+        "vessels": {
+          "sensation": "Sensation 24m",
+          "vip22": "Sensation VIP 22",
+          "horizon25": "Horizon 25",
+          "speedboat": "Speed Boat Tossa"
+        }
+      },
+      "bookings": {
+        "headers": ["Localizador", "Titular", "Barco / Puerto", "Fecha / Hora", "Pax / Tofu", "Importe", "Acciones"]
+      },
+      "embed": {
+        "title": "Generador Código Embed FareHarbor / Helisocode (helisocosde.io)",
+        "copyBtn": "Copiar Snippet",
+        "snippet": "<iframe src=\"https://helisocosde.io/embed/bluesail-costabrava?brand=catamaran\" width=\"100%\" height=\"640\" frameborder=\"0\"></iframe>"
+      },
+      "exports": {
+        "sync": "Sincronizado con Capitanía Blanes · Lloret · Tossa",
+        "csv": "Exportar CSV",
+        "json": "Exportar JSON"
+      }
+    }
+  },
+  "ai": {
+    "name": "Núria · Concierge IA Náutica",
+    "subtitle": "Voz & Control Directo · Costa Brava",
+    "welcome": "¡Hola! Soy <strong>Núria</strong>, asistente oficial de Bluesail Costa Brava. Puedo cambiar la web a <strong>Despedidas VIP</strong>, mover la cámara 3D a las redes de proa, reservar el <strong>Speed Boat de Tossa (350€)</strong> o preparar un grupo con <strong>menús veganos de tofu</strong>. ¿En qué te ayudo?",
+    "quickActions": {
+      "despedida22": "Despedida VIP 22 pax",
+      "tossa350": "Speed Boat Tossa 350€",
+      "tofu4": "+4 Menús Tofu 48h"
+    },
+    "voiceToggle": "Activar/Silenciar respuesta por voz",
+    "placeholder": "Pregunta o da una orden a Núria...",
+    "send": "Enviar",
+    "close": "Cerrar"
+  },
+  "weather": {
+    "title": "Parte de mar de referencia",
+    "updated": "Actualizado",
+    "feelsLike": "Sensación",
+    "details": "Detalles del parte",
+    "wind": "Viento",
+    "humidity": "Humedad",
+    "uvIndex": "Índice UV",
+    "seaTemp": "Temperatura del mar",
+    "waves": "Olas",
+    "swell": "Mar de fondo",
+    "forecast": "Próximas 12 h",
+    "precip": "Precipitación",
+    "tides": "Mareas",
+    "highTide": "Pleamar",
+    "lowTide": "Bajamar",
+    "refresh": "Actualizar datos",
+    "unavailable": "Datos meteorológicos no disponibles",
+    "retry": "Reintentar"
+  },
+  "loyalty": {
+    "points": "puntos",
+    "yourBenefits": "Tus beneficios",
+    "nextTier": "Siguiente nivel",
+    "pointsToGo": "Puntos para avanzar",
+    "referralProgram": "Programa de recomendación",
+    "referralDesc": "Comparte tu código y suma puntos cuando tus amistades reserven.",
+    "copyCode": "Copiar código",
+    "referralsCount": "Recomendaciones",
+    "pointsEarned": "Puntos obtenidos",
+    "history": "Historial de puntos",
+    "balance": "Saldo",
+    "noHistory": "Todavía no hay movimientos",
+    "codeCopied": "Código copiado",
+    "tierUpgraded": "Nuevo nivel",
+    "welcomeTo": "Bienvenido a"
+  },
+  "chat": {
+    "openChat": "Abrir chat",
+    "unreadMessages": "mensajes sin leer",
+    "welcome": "Hola. Puedo ayudarte a preparar una salida Bluesail.",
+    "bookingHelp": "Ayuda con la reserva",
+    "generalInfo": "Información general",
+    "viewFAQ": "Ver preguntas frecuentes",
+    "talkToAgent": "Hablar con Capitanía",
+    "agentName": "Núria",
+    "online": "Conectado",
+    "offline": "Sin agente conectado · responderemos por email",
+    "closeChat": "Cerrar chat",
+    "chatTitle": "Chat de Bluesail",
+    "messages": "Conversación",
+    "typing": "Núria está escribiendo…",
+    "quickActions": "Acciones rápidas",
+    "placeholder": "Escribe tu mensaje…",
+    "messagePlaceholder": "Mensaje",
+    "send": "Enviar",
+    "offlineNotice": "Chat local de referencia; el envío a Capitanía se habilita al conectar un endpoint.",
+    "bookingResponse": "Puedes usar el configurador de reservas de la página e indicar fecha, personas y experiencia.",
+    "weatherResponse": "El panel muestra datos locales de referencia. Confirma el parte de mar con Capitanía.",
+    "cancelResponse": "Consulta las condiciones de tu reserva directamente con Capitanía antes de solicitar cambios.",
+    "agentHandoff": "Cuando se conecte un canal operativo, Capitanía podrá continuar esta conversación.",
+    "defaultResponse": "Puedo ayudarte con una reserva, una embarcación o una vista de la escena 3D."
+  },
+  "footer": {
+    "brand": "BLUESAIL COSTA BRAVA",
+    "domains": "catamaran-costabrava.com & despedidascostabrava.com",
+    "locations": "Blanes · Fenals · Lloret de Mar · Tossa de Mar",
+    "links": {
+      "partner": "El Racó de la Patricia",
+      "gateway": "FareHarbor / Helisocode",
+      "ops": "Lluís Ops"
+    }
+  },
+  "galleryItems": [
+    { "id": "g1", "cat": "exterior", "catLabel": "EXTERIOR · COSTA BRAVA", "title": "Travesía a vela frente a los acantilados de Tossa de Mar", "url": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80" },
+    { "id": "g2", "cat": "exterior", "catLabel": "EXTERIOR · CALAS TURQUESA", "title": "Fondeo en aguas cristalinas entre Cala Bona y Lloret", "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" },
+    { "id": "g3", "cat": "onboard", "catLabel": "AMBIENTE A BORDO · SOLÁRIUM", "title": "Navegación en las redes de proa sobre el Mediterráneo", "url": "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=1000&q=80" },
+    { "id": "g4", "cat": "onboard", "catLabel": "AMBIENTE A BORDO · SUNSET VIP", "title": "Atardecer dorado con música DJ y brindis en cubierta", "url": "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1000&q=80" },
+    { "id": "g5", "cat": "exterior", "catLabel": "EXTERIOR · FLOTA BLUESAIL", "title": "Cascos gemelos y velamen desplegado rumbo sur", "url": "https://images.unsplash.com/photo-1500514966906-fe245eea9344?auto=format&fit=crop&w=1000&q=80" },
+    { "id": "g6", "cat": "onboard", "catLabel": "AMBIENTE A BORDO · GASTRONOMÍA", "title": "Barbacoa mediterránea y opciones veganas recién preparadas", "url": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=80" }
+  ],
+  "languages": {
+    "ES": "ES",
+    "CA": "CA",
+    "EN": "EN",
+    "FR": "FR",
+    "DE": "DE",
+    "NL": "NL",
+    "IT": "IT",
+    "PT": "PT",
+    "PL": "PL",
+    "RU": "RU"
+  }
+}
