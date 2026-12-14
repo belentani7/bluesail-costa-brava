@@ -1,7 +1,7 @@
 // PerformanceMonitor - Display WebGL performance metrics
 // BELENTANI project
 
-import { useStore } from '@store';
+import { useStore } from '../../store';
 import type { THREE } from 'three';
 
 export const PerformanceMonitor = () => {

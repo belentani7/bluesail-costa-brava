@@ -3,7 +3,7 @@
 
 import { create } from 'zustand';
 import { devtools, persist } from 'zustand/middleware';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { ExperienceKey } from '../types/global';
 
 // ── Types ────────────────────────────────────────────────────────────────
