@@ -1,5 +1,8 @@
 # Bluesail Costa Brava
 
+> **BlueSails Fleet OS:** [https://bluesails-phone.vercel.app](https://bluesails-phone.vercel.app) — menú de todas las webs de la flota · **Web:** https://bluesail-costa-brava.vercel.app · **Repositorio:** belentani7/bluesail-costa-brava · © 2026 Todos los derechos reservados (UNLICENSED, sin licencia libre)
+
+
 > **Modular, accessible web app for catamaran tours, private charters & VIP boat parties**  
 > Built with Vite + ES Modules + Three.js + GSAP · WCAG 2.2 AA · 10 languages · Dual-brand theming
 
