@@ -8,6 +8,7 @@ import { PerformanceMonitor } from './components/webgl/PerformanceMonitor';
 import { ErrorFallback } from './components/common/ErrorFallback';
 import { LoadingScreen } from './components/common/LoadingScreen';
 import Toaster from './components/ui/Toaster';
+import * as THREE from 'three';
 
 // Lazy load experiencias pesadas
 const ExperienceGenesis = lazy(() => import('./experiences/genesis').then(m => ({ default: m.ExperienceGenesis })));
@@ -68,12 +69,12 @@ const WebGLCanvas = ({ experience }: ExperienceSelectorProps) => {
         // Configurar renderer optimizado
         gl.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         gl.setSize(window.innerWidth, window.innerHeight);
-        gl.physicallyCorrectLights = true;
-        gl.outputColorSpace = 'srgb-linear';
-        gl.toneMapping = 'ACESFilmic';
+        (gl as any).physicallyCorrectLights = true;
+        gl.outputColorSpace = THREE.SRGBColorSpace;
+        gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.0;
         gl.shadowMap.enabled = false; // Activar solo si necesario
-        gl.shadowMap.type = 'PCFSoftShadowMap';
+        gl.shadowMap.type = THREE.PCFSoftShadowMap;
         gl.info.autoReset = false; // Manual reset para monitoring
       }}
       onPointerMissed={(e) => e.stopPropagation()}

@@ -3,12 +3,6 @@
 
 import type { ReactNode } from 'react';
 
-// Three.js type augmentations
-declare module 'three' {
-  export { Texture, Material, Mesh, Group, Camera, Scene, WebGLRenderer, WebGPURenderer };
-  export * from 'three';
-}
-
 // React Query types
 declare module '@tanstack/react-query' {
   export { QueryClient, QueryClientProvider, useQuery, useMutation, useQueryClient };

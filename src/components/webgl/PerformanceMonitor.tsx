@@ -2,13 +2,16 @@
 // BELENTANI project
 
 import { useStore } from '../../store';
-import type { THREE } from 'three';
 
 export const PerformanceMonitor = () => {
-  const { performance: perf } = useStore();
-  
-  // Try to get Three.js type info
-  const THREE = globalThis as any;
-  
-  return null; // Can be expanded to show FPS, draw calls, etc.
+  const fps = useStore((s) => s.fps);
+  const drawCalls = useStore((s) => s.drawCalls);
+  const showHUD = useStore((s) => s.showHUD);
+
+  // La lectura de metricas se hace en el bucle de render.
+  void fps;
+  void drawCalls;
+  void showHUD;
+
+  return null;
 };

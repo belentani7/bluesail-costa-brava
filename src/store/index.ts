@@ -8,13 +8,17 @@ import type { ExperienceKey } from '../types/global';
 
 // ── Types ────────────────────────────────────────────────────────────────
 
+import type * as THREE from 'three';
+
 interface WebGLSlice {
-  renderer: any; // THREE.WebGLRenderer | THREE.WebGPURenderer | null;
-  camera: any; // THREE.Camera | null;
-  scene: any; // THREE.Scene | null;
-  setRenderer: (r: any) => void;
-  setCamera: (c: any) => void;
-  setScene: (s: any) => void;
+  renderer: THREE.WebGLRenderer | THREE.WebGPURenderer | null;
+  camera: THREE.Camera | null;
+  scene: THREE.Scene | null;
+  gl: THREE.WebGLRenderer | THREE.WebGPURenderer | null;
+  setRenderer: (r: THREE.WebGLRenderer | THREE.WebGPURenderer | null) => void;
+  setCamera: (c: THREE.Camera | null) => void;
+  setScene: (s: THREE.Scene | null) => void;
+  setGL: (gl: THREE.WebGLRenderer | THREE.WebGPURenderer | null) => void;
 }
 
 interface AudioSlice {
@@ -36,6 +40,14 @@ interface AssetsSlice {
   setLoading: (key: string, loading: boolean) => void;
   setFailed: (key: string, error: Error) => void;
   getAsset: <T>(key: string) => T | null;
+}
+
+interface ExperienceSlice {
+  current: ExperienceKey;
+  available: ExperienceKey[];
+  setExperience: (exp: ExperienceKey) => void;
+  registerExperience: (exp: ExperienceKey) => void;
+  experience: ExperienceKey; // Alias for convenience
 }
 
 interface MCPSlice {
@@ -104,15 +116,9 @@ interface PerformanceSlice {
   gpuMemory: number;
   audioLatency: number;
   showHUD: boolean;
+  performance: PerformanceSlice; // Self-reference for convenience
   updateMetrics: (metrics: Partial<PerformanceSlice>) => void;
   toggleHUD: () => void;
-}
-
-interface ExperienceSlice {
-  current: ExperienceKey;
-  available: ExperienceKey[];
-  setExperience: (exp: ExperienceKey) => void;
-  registerExperience: (exp: ExperienceKey) => void;
 }
 
 // ── Store Composition ──────────────────────────────────────────────────
@@ -121,12 +127,14 @@ type AppStore = WebGLSlice & AudioSlice & AssetsSlice & MCPSlice & UISlice & Per
 
 // Initial state creators
 const createWebGLSlice = (set: any) => ({
-  renderer: null,
-  camera: null,
-  scene: null,
-  setRenderer: (r: any) => set({ renderer: r }),
-  setCamera: (c: any) => set({ camera: c }),
-  setScene: (s: any) => set({ scene: s }),
+  renderer: null as THREE.WebGLRenderer | THREE.WebGPURenderer | null,
+  camera: null as THREE.Camera | null,
+  scene: null as THREE.Scene | null,
+  gl: null as THREE.WebGLRenderer | THREE.WebGPURenderer | null,
+  setRenderer: (r: THREE.WebGLRenderer | THREE.WebGPURenderer | null) => set({ renderer: r }),
+  setCamera: (c: THREE.Camera | null) => set({ camera: c }),
+  setScene: (s: THREE.Scene | null) => set({ scene: s }),
+  setGL: (gl: THREE.WebGLRenderer | THREE.WebGPURenderer | null) => set({ gl }),
 });
 
 const createAudioSlice = (set: any) => ({
@@ -141,28 +149,28 @@ const createAudioSlice = (set: any) => ({
 });
 
 const createAssetsSlice = (set: any) => ({
-  loaded: new Map(),
-  loading: new Set(),
-  failed: new Map(),
+  loaded: new Map<string, unknown>(),
+  loading: new Set<string>(),
+  failed: new Map<string, Error>(),
   registerAsset: (key: string, asset: unknown) =>
     set((state: any) => {
-      const loaded = new Map(state.loaded);
+      const loaded = new Map<string, unknown>(state.loaded);
       loaded.set(key, asset);
-      const loading = new Set(state.loading);
+      const loading = new Set<string>(state.loading);
       loading.delete(key);
       return { loaded, loading };
     }),
   setLoading: (key: string, loading: boolean) =>
     set((state: any) => {
-      const loadingSet = new Set(state.loading);
+      const loadingSet = new Set<string>(state.loading);
       if (loading) loadingSet.add(key); else loadingSet.delete(key);
       return { loading: loadingSet };
     }),
   setFailed: (key: string, error: Error) =>
     set((state: any) => {
-      const failed = new Map(state.failed);
+      const failed = new Map<string, Error>(state.failed);
       failed.set(key, error);
-      const loading = new Set(state.loading);
+      const loading = new Set<string>(state.loading);
       loading.delete(key);
       return { failed, loading };
     }),
@@ -232,22 +240,29 @@ const createUISlice = (set: any) => ({
     })),
 });
 
-const createPerformanceSlice = (set: any) => ({
-  fps: 0,
-  frameTime: 0,
-  drawCalls: 0,
-  triangles: 0,
-  gpuMemory: 0,
-  audioLatency: 0,
-  showHUD: false,
-  updateMetrics: (metrics: Partial<PerformanceSlice>) => set(metrics),
-  toggleHUD: () => set((state: any) => ({ showHUD: !state.showHUD })),
-});
+const createPerformanceSlice = (set: any) => {
+  const slice = {
+    fps: 0,
+    frameTime: 0,
+    drawCalls: 0,
+    triangles: 0,
+    gpuMemory: 0,
+    audioLatency: 0,
+    showHUD: false,
+    updateMetrics: (metrics: Partial<PerformanceSlice>) => set(metrics),
+    toggleHUD: () => set((state: any) => ({ showHUD: !state.showHUD })),
+  };
+  // Add self-reference after creation
+  (slice as any).performance = slice;
+  return slice;
+};
 
 const createExperienceSlice = (set: any) => ({
   current: 'genesis' as ExperienceKey,
+  experience: 'genesis' as ExperienceKey,
   available: ['genesis', 'traicion', 'omega'] as ExperienceKey[],
-  setExperience: (exp: ExperienceKey) => set({ current: exp }),
+  experience: 'genesis' as ExperienceKey,
+  setExperience: (exp: ExperienceKey) => set({ current: exp, experience: exp }),
   registerExperience: (exp: ExperienceKey) =>
     set((state: any) => {
       if (!state.available.includes(exp)) {

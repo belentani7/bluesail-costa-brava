@@ -12,10 +12,12 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+// ChromaticAberrationShader moved in newer three versions
 import { ChromaticAberrationShader } from 'three/addons/shaders/ChromaticAberrationShader.js';
 import { useStore } from '../store';
 import type { ExperienceKey } from '../types/global';
 import { preprocessShaderObject, preloadCommonIncludes } from '../utils/shaderPreprocessor';
+import type { PerspectiveCamera, OrthographicCamera } from 'three';
 
 // ── HYPERGL: DPR adaptativo y niveles de postprocessing ────────────────
 
@@ -177,11 +179,9 @@ const createGLTFLoader = (renderer: THREE.WebGLRenderer | THREE.WebGPURenderer) 
   const loader = new GLTFLoader();
   loader.setDRACOLoader(new DRACOLoader().setDecoderPath('/vendor/draco/'));
   loader.setMeshoptDecoder(MeshoptDecoder);
-  loader.setKTX2Loader(
-    new KTX2Loader()
-      .setTranscoderPath('/vendor/basis/')
-      .detectGPU(renderer)
-  );
+  const ktx2Loader = new KTX2Loader().setTranscoderPath('/vendor/basis/');
+  (ktx2Loader as any).detectGPU?.(renderer);
+  loader.setKTX2Loader(ktx2Loader);
   return loader;
 };
 
@@ -209,6 +209,8 @@ export function useWebGL(experience: ExperienceKey) {
 
   // Configurar renderer/camera/scene en store + quality level
   useEffect(() => {
+    if (!config) return;
+    
     setRenderer(gl);
     setCamera(r3fCamera);
     setScene(r3fScene);
@@ -224,14 +226,15 @@ export function useWebGL(experience: ExperienceKey) {
     // Configurar camera de la experiencia
     if (config.camera) {
       r3fCamera.position.set(...config.camera.position);
-      r3fCamera.fov = config.camera.fov;
-      r3fCamera.near = config.camera.near;
-      r3fCamera.far = config.camera.far;
-      r3fCamera.updateProjectionMatrix();
+      const perspCamera = r3fCamera as PerspectiveCamera;
+      perspCamera.fov = config.camera.fov;
+      perspCamera.near = config.camera.near;
+      perspCamera.far = config.camera.far;
+      perspCamera.updateProjectionMatrix();
     }
 
     // Configurar renderer optimizado
-    gl.physicallyCorrectLights = true;
+    (gl as any).physicallyCorrectLights = true;
     gl.outputColorSpace = THREE.SRGBColorSpace;
     gl.toneMapping = THREE.ACESFilmicToneMapping;
     gl.toneMappingExposure = 1.0;
@@ -293,7 +296,7 @@ export function useWebGL(experience: ExperienceKey) {
 
   // Cargar experiencia (GLB + KTX2 + Shaders)
   useEffect(() => {
-    if (!loaderRef.current || experienceRef.current) return;
+    if (!loaderRef.current || experienceRef.current || !config) return;
 
     const loadExperience = async () => {
       try {
@@ -323,9 +326,8 @@ export function useWebGL(experience: ExperienceKey) {
         experienceRef.current = experienceGroup;
 
         // 2. Cargar KTX2 textures adicionales
-        const ktx2Loader = new KTX2Loader()
-          .setTranscoderPath('/vendor/basis/')
-          .detectGPU(gl);
+        const ktx2Loader = new KTX2Loader().setTranscoderPath('/vendor/basis/');
+        (ktx2Loader as any).detectGPU?.(gl);
 
         for (const [name, path] of Object.entries(config.ktx2Paths)) {
           const texture = await ktx2Loader.loadAsync(path);
@@ -407,8 +409,9 @@ export function useWebGL(experience: ExperienceKey) {
     const handleResize = () => {
       gl.setSize(window.innerWidth, window.innerHeight);
       gl.setPixelRatio(qualityRef.current?.dpr || Math.min(window.devicePixelRatio, 1.5));
-      r3fCamera.aspect = window.innerWidth / window.innerHeight;
-      r3fCamera.updateProjectionMatrix();
+      const perspCamera = r3fCamera as PerspectiveCamera;
+      perspCamera.aspect = window.innerWidth / window.innerHeight;
+      perspCamera.updateProjectionMatrix();
       composerRef.current?.setSize(window.innerWidth, window.innerHeight);
     };
 
