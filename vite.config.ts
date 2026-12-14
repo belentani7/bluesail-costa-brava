@@ -4,6 +4,8 @@ import glsl from 'vite-plugin-glsl';
 import compression from 'vite-plugin-compression';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import postcssPresetEnv from 'postcss-preset-env';
+import cssnanoPresetAdvanced from 'cssnano-preset-advanced';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -52,7 +54,7 @@ export default defineConfig(({ mode, command }) => {
         '@webgl': path.resolve(__dirname, 'src/webgl'),
         '@store': path.resolve(__dirname, 'src/store'),
         '@types': path.resolve(__dirname, 'src/types'),
-        'three': path.resolve(__dirname, 'vendor/three.module.js'),  // Offline-first
+        // Three.js and zustand are resolved from the installed packages and bundled locally.
       },
       extensions: ['.ts', '.tsx', '.js', '.jsx', '.json', '.glsl', '.wgsl'],
     },
@@ -62,12 +64,6 @@ export default defineConfig(({ mode, command }) => {
       react({
         include: ['**/*.tsx', '**/*.jsx'],
         jsxRuntime: 'automatic',
-        babel: {
-          plugins: [
-            ['@babel/plugin-transform-react-constant-elements'],
-            ['@babel/plugin-transform-react-inline-elements'],
-          ],
-        },
       }),
 
       // GLSL/WGSL shaders como módulos ES
@@ -102,7 +98,7 @@ export default defineConfig(({ mode, command }) => {
       },
       postcss: {
         plugins: [
-          require('postcss-preset-env')({
+          postcssPresetEnv({
             stage: 3,
             features: {
               'nesting-rules': true,
@@ -111,9 +107,7 @@ export default defineConfig(({ mode, command }) => {
               'media-query-ranges': true,
             },
           }),
-          require('cssnano')({
-            preset: 'advanced',
-          }),
+          cssnanoPresetAdvanced(),
         ],
       },
     },
@@ -128,7 +122,7 @@ export default defineConfig(({ mode, command }) => {
       chunkSizeWarningLimit: 500,
       rollupOptions: {
         // External: three.js vendorizado
-        external: ['three'],
+        // Bundle Three.js; no unresolved bare browser imports.
         output: {
           // Manual chunks para caching óptimo
           manualChunks: {
@@ -161,7 +155,7 @@ export default defineConfig(({ mode, command }) => {
       },
       // Chunking optimizado para Three.js
       commonjsOptions: {
-        include: [],
+        include: [/node_modules/],
       },
     },
 
@@ -222,7 +216,7 @@ export default defineConfig(({ mode, command }) => {
     // Worker
     worker: {
       format: 'es',
-      plugins: [glsl()],
+      plugins: () => [glsl()],
     },
 
     // Define para build-time constants
