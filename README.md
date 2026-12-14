@@ -311,7 +311,7 @@ npm run test:lighthouse
 
 ## 📄 License
 
-MIT License — see [LICENSE](LICENSE) for details.
+All rights reserved © 2024-2026 Pedro Marcos Santos Belentani. Proprietary — no open-source license is granted; see [LICENSE](LICENSE) for details. Third-party components retain their respective licenses and previously granted licenses remain unaffected.
 
 ## 🤝 Contributing
 
