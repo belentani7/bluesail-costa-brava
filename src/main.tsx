@@ -3,8 +3,6 @@
 
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import App from './App';
 import './styles/globals.css';
 
@@ -23,18 +21,6 @@ if (typeof window !== 'undefined') {
   performance.mark('app:start');
 }
 
-// Query Client para MCP/asset fetching
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 1000 * 60 * 5, // 5 min
-      gcTime: 1000 * 60 * 30,   // 30 min
-      retry: 2,
-      refetchOnWindowFocus: false,
-    },
-  },
-});
-
 // Error boundary global
 class GlobalErrorBoundary extends React.Component<
   { children: React.ReactNode },
@@ -42,16 +28,16 @@ class GlobalErrorBoundary extends React.Component<
 > {
   state = { hasError: false, error: null };
 
-  static getDerivedStateFromError(error: Error) {
+  static override getDerivedStateFromError(error: Error) {
     return { hasError: true, error };
   }
 
-  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+  override componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     console.error('GlobalErrorBoundary caught:', error, errorInfo);
     // Enviar a servicio de error tracking (Sentry, etc.)
   }
 
-  render() {
+  override render() {
     if (this.state.hasError) {
       return (
         <div style={{
@@ -84,14 +70,11 @@ class GlobalErrorBoundary extends React.Component<
   }
 }
 
-// App wrapper con providers
+// App wrapper
 const Root = () => (
-  <QueryClientProvider client={queryClient}>
-    <GlobalErrorBoundary>
-      <App />
-    </GlobalErrorBoundary>
-    {import.meta.env.DEV && <ReactQueryDevtools initialIsOpen={false} />}
-  </QueryClientProvider>
+  <GlobalErrorBoundary>
+    <App />
+  </GlobalErrorBoundary>
 );
 
 // Hydration / Mount

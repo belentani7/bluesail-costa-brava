@@ -13,9 +13,15 @@ global.ResizeObserver = class ResizeObserver {
 
 // Mock de IntersectionObserver
 global.IntersectionObserver = class IntersectionObserver {
+  root: Element | null = null;
+  rootMargin: string = '';
+  thresholds: ReadonlyArray<number> = [];
+  
+  constructor(private callback: IntersectionObserverCallback, private options?: IntersectionObserverInit) {}
   observe() {}
   unobserve() {}
   disconnect() {}
+  takeRecords(): IntersectionObserverEntry[] { return []; }
 };
 
 // Mock de matchMedia
