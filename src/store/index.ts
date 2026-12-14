@@ -246,7 +246,7 @@ const createUISlice = (set: any) => ({
     })),
 });
 
-const createPerformanceSlice = (set: any) => {
+const createPerformanceSlice = (set: any): PerformanceSlice => {
   const slice = {
     fps: 0,
     frameTime: 0,
