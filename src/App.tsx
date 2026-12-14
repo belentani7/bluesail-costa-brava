@@ -1,15 +1,13 @@
-// App.tsx — Root Component Estándar BELENTANI
+// App.tsx - Root Component Estándar BELENTANI
 // Personalizar: bluesail-costa-brava, genesis,traicion,omega
 
-import { Suspense, lazy, useEffect, useRef } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { HotkeysProvider } from 'react-hotkeys-hook';
-import { useStore } from './store';
+import { useStore, useReducedMotion, usePerformance } from './store';
 import { PerformanceMonitor } from './components/webgl/PerformanceMonitor';
 import { ErrorFallback } from './components/common/ErrorFallback';
 import { LoadingScreen } from './components/common/LoadingScreen';
-import { Toaster } from './components/ui/Toaster';
-import { useReducedMotion } from './hooks/useReducedMotion';
+import Toaster from './components/ui/Toaster';
 
 // Lazy load experiencias pesadas
 const ExperienceGenesis = lazy(() => import('./experiences/genesis').then(m => ({ default: m.ExperienceGenesis })));
@@ -40,10 +38,11 @@ const ExperienceSelector = ({ experience }: ExperienceSelectorProps) => {
   );
 };
 
-// Canvas wrapper con configuración BELENTANI
+// Canvas wrapper con configuraci�n BELENTANI
 const WebGLCanvas = ({ experience }: ExperienceSelectorProps) => {
   const reducedMotion = useReducedMotion();
-  const { setRenderer, setCamera, performance: perfStore } = useStore();
+  const { setRenderer, setCamera } = useStore();
+  const performance = usePerformance();
   const frameRef = useRef(0);
 
   return (
@@ -86,10 +85,11 @@ const WebGLCanvas = ({ experience }: ExperienceSelectorProps) => {
 };
 
 export default function App() {
-  const { experience, setExperience, ui, performance } = useStore();
+  const { experience, setExperience } = useStore();
   const reducedMotion = useReducedMotion();
+  const performance = usePerformance();
 
-  // Keyboard shortcuts para cambiar experiencias
+  // Keyboard shortcuts para cambiar experiencias (manejo manual)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -108,93 +108,81 @@ export default function App() {
   }, [experience, setExperience]);
 
   return (
-    <HotkeysProvider>
-      <div id="app" className="app" style={{ height: '100vh', width: '100vw', overflow: 'hidden' }}>
-        {/* WebGL Canvas - Full screen */}
-        <WebGLCanvas experience={experience} />
+    <div style={{ height: '100vh', width: '100vw', overflow: 'hidden' }}>
+      {/* WebGL Canvas - Full screen */}
+      <WebGLCanvas experience={experience} />
 
-        {/* UI Overlay */}
-        <div className="ui-overlay" style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 10 }}>
-          <div style={{ pointerEvents: 'auto', padding: '1rem' }}>
-            {/* Experience Switcher */}
-            <div className="experience-switcher" style={{
-              position: 'fixed', bottom: '1rem', left: '50%', transform: 'translateX(-50%)',
-              display: 'flex', gap: '0.5rem', zIndex: 20
-            }}>
-              {(['genesis', 'traicion', 'omega'] as ExperienceKey[]).map((exp) => (
-                <button
-                  key={exp}
-                  onClick={() => setExperience(exp)}
-                  disabled={experience === exp}
-                  style={{
-                    padding: '0.5rem 1rem', borderRadius: '9999px', border: 'none',
-                    background: experience === exp ? '#00d4aa' : 'rgba(255,255,255,0.1)',
-                    color: experience === exp ? '#0a0a0f' : '#fff',
-                    fontSize: '0.875rem', fontWeight: 600, cursor: experience === exp ? 'default' : 'pointer',
-                    backdropFilter: 'blur(8px)', transition: 'all 0.2s ease',
-                    pointerEvents: 'auto'
-                  }}
-                >
-                  {exp.charAt(0).toUpperCase() + exp.slice(1)}
-                </button>
-              ))}
-            </div>
-
-            {/* Performance HUD (dev only) */}
-            {import.meta.env.DEV && performance.showHUD && (
-              <PerformanceHUD />
-            )}
+      {/* UI Overlay */}
+      <div style={{
+        position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 10
+      }}>
+        <div style={{ pointerEvents: 'auto', padding: '1rem' }}>
+          {/* Experience Switcher */}
+          <div style={{
+            position: 'fixed', bottom: '1rem', left: '50%', transform: 'translateX(-50%)',
+            display: 'flex', gap: '0.5rem', zIndex: 20
+          }}>
+            {(['genesis', 'traicion', 'omega'] as ExperienceKey[]).map((exp) => (
+              <button
+                key={exp}
+                onClick={() => setExperience(exp)}
+                disabled={experience === exp}
+                style={{
+                  padding: '0.5rem 1rem', borderRadius: '9999px', border: 'none',
+                  background: experience === exp ? '#00d4aa' : 'rgba(255,255,255,0.1)',
+                  color: experience === exp ? '#0a0a0f' : '#fff',
+                  fontSize: '0.875rem', fontWeight: 600, cursor: experience === exp ? 'default' : 'pointer',
+                  backdropFilter: 'blur(8px)', transition: 'all 0.2s ease',
+                  pointerEvents: 'auto'
+                }}
+              >
+                {exp.charAt(0).toUpperCase() + exp.slice(1)}
+              </button>
+            ))}
           </div>
+
+          {/* Performance HUD (dev only) */}
+          {import.meta.env.DEV && performance.showHUD && (
+            <div style={{
+              position: 'fixed', top: '1rem', right: '1rem', zIndex: 100,
+              background: 'rgba(10,10,15,0.9)', border: '1px solid rgba(255,255,255,0.1)',
+              borderRadius: '8px', padding: '0.75rem 1rem', fontFamily: 'monospace',
+              fontSize: '0.75rem', color: '#00d4aa', pointerEvents: 'auto',
+              backdropFilter: 'blur(8px)', minWidth: '200px'
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
+                <span>FPS</span>
+                <span style={{ color: performance.fps >= 55 ? '#00d4aa' : performance.fps >= 30 ? '#ffaa00' : '#ff4444' }}>
+                  {performance.fps.toFixed(1)}
+                </span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
+                <span>Frame</span>
+                <span>{performance.frameTime.toFixed(2)} ms</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
+                <span>Draw Calls</span>
+                <span>{performance.drawCalls}</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
+                <span>Triangles</span>
+                <span>{(performance.triangles / 1000).toFixed(1)}k</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <span>GPU Mem</span>
+                <span>{(performance.gpuMemory / 1024 / 1024).toFixed(1)} MB</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <span>Audio</span>
+                <span>{performance.audioLatency.toFixed(1)} ms</span>
+              </div>
+            </div>
+          )}
         </div>
+      </div>
 
-        {/* Toaster global */}
-        <Toaster />
-      </div>
-    </HotkeysProvider>
-  );
-}
-
-// Performance HUD component
-function PerformanceHUD() {
-  const { performance } = useStore();
-  const reducedMotion = useReducedMotion();
-
-  if (reducedMotion) return null;
-
-  return (
-    <div style={{
-      position: 'fixed', top: '1rem', right: '1rem', zIndex: 100,
-      background: 'rgba(10,10,15,0.9)', border: '1px solid rgba(255,255,255,0.1)',
-      borderRadius: '8px', padding: '0.75rem 1rem', fontFamily: 'monospace',
-      fontSize: '0.75rem', color: '#00d4aa', pointerEvents: 'auto',
-      backdropFilter: 'blur(8px)', minWidth: '200px'
-    }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-        <span>FPS</span>
-        <span style={{ color: performance.fps >= 55 ? '#00d4aa' : performance.fps >= 30 ? '#ffaa00' : '#ff4444' }}>
-          {performance.fps.toFixed(1)}
-        </span>
-      </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-        <span>Frame</span>
-        <span>{performance.frameTime.toFixed(2)} ms</span>
-      </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-        <span>Draw Calls</span>
-        <span>{performance.drawCalls}</span>
-      </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-        <span>Triangles</span>
-        <span>{(performance.triangles / 1000).toFixed(1)}k</span>
-      </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-        <span>GPU Mem</span>
-        <span>{(performance.gpuMemory / 1024 / 1024).toFixed(1)} MB</span>
-      </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-        <span>Audio</span>
-        <span>{performance.audioLatency.toFixed(1)} ms</span>
-      </div>
+      {/* Toaster global */}
+      <Toaster />
     </div>
   );
 }

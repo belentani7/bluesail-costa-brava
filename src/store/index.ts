@@ -3,25 +3,26 @@
 
 import { create } from 'zustand';
 import { devtools, persist } from 'zustand/middleware';
+import { useState } from 'react';
 import type { ExperienceKey } from '../types/global';
 
 // ── Types ────────────────────────────────────────────────────────────────
 
 interface WebGLSlice {
-  renderer: THREE.WebGLRenderer | THREE.WebGPURenderer | null;
-  camera: THREE.Camera | null;
-  scene: THREE.Scene | null;
-  setRenderer: (r: THREE.WebGLRenderer | THREE.WebGPURenderer) => void;
-  setCamera: (c: THREE.Camera) => void;
-  setScene: (s: THREE.Scene) => void;
+  renderer: any; // THREE.WebGLRenderer | THREE.WebGPURenderer | null;
+  camera: any; // THREE.Camera | null;
+  scene: any; // THREE.Scene | null;
+  setRenderer: (r: any) => void;
+  setCamera: (c: any) => void;
+  setScene: (s: any) => void;
 }
 
 interface AudioSlice {
-  audioContext: AudioContext | null;
+  audioContext: any; // AudioContext | null;
   isPlaying: boolean;
   currentTrack: string | null;
   volume: number;
-  setAudioContext: (ctx: AudioContext) => void;
+  setAudioContext: (ctx: any) => void;
   setPlaying: (playing: boolean) => void;
   setTrack: (track: string | null) => void;
   setVolume: (vol: number) => void;
@@ -123,9 +124,9 @@ const createWebGLSlice = (set: any) => ({
   renderer: null,
   camera: null,
   scene: null,
-  setRenderer: (r: THREE.WebGLRenderer | THREE.WebGPURenderer) => set({ renderer: r }),
-  setCamera: (c: THREE.Camera) => set({ camera: c }),
-  setScene: (s: THREE.Scene) => set({ scene: s }),
+  setRenderer: (r: any) => set({ renderer: r }),
+  setCamera: (c: any) => set({ camera: c }),
+  setScene: (s: any) => set({ scene: s }),
 });
 
 const createAudioSlice = (set: any) => ({
@@ -133,7 +134,7 @@ const createAudioSlice = (set: any) => ({
   isPlaying: false,
   currentTrack: null,
   volume: 0.8,
-  setAudioContext: (ctx: AudioContext) => set({ audioContext: ctx }),
+  setAudioContext: (ctx: any) => set({ audioContext: ctx }),
   setPlaying: (playing: boolean) => set({ isPlaying: playing }),
   setTrack: (track: string | null) => set({ currentTrack: track }),
   setVolume: (vol: number) => set({ volume: Math.max(0, Math.min(1, vol)) }),
@@ -364,5 +365,19 @@ export const useExperience = () => useStore((s) => ({
   registerExperience: s.registerExperience,
 }));
 
-// Import THREE for types
-import * as THREE from 'three';
+// Reduced motion hook - standalone, doesn't use store
+export const useReducedMotion = () => {
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mediaQuery.matches);
+    
+    const handler = (e: { matches: boolean }) => setReducedMotion(e.matches);
+    mediaQuery.addListener(handler);
+    
+    return () => mediaQuery.removeListener(handler);
+  }, []);
+
+  return reducedMotion;
+};
