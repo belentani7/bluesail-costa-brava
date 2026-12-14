@@ -279,9 +279,10 @@ export function useAudio() {
   // ── Helpers para WebGL Shaders ─────────────────────────────────────
 
   const getFrequencyBands = useCallback((bands: number = 8): Float32Array => {
-    if (!fftData?.frequencyBins) return new Float32Array(bands);
+    const frequencyBins = fftData?.frequencyBins;
+    if (!frequencyBins) return new Float32Array(bands);
 
-    const bins = fftData.frequencyBins;
+    const bins = frequencyBins;
     const binCount = bins.length;
     const bandSize = Math.floor(binCount / bands);
     const result = new Float32Array(bands);
@@ -291,7 +292,7 @@ export function useAudio() {
       const end = Math.min(start + bandSize, binCount);
       let sum = 0;
       for (let j = start; j < end; j++) {
-        sum += Math.max(0, bins[j] + 100); // dB to positive
+        sum += Math.max(0, (bins[j] ?? -100) + 100); // dB to positive
       }
       result[i] = sum / (end - start) / 100; // Normalize 0-1
     }

@@ -8,8 +8,22 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { FontLoader } from 'three/addons/loaders/FontLoader.js';
-import { AudioLoader } from 'three/addons/loaders/AudioLoader.js';
+// FontLoader, AudioLoader not in @types/three - use inline or any
+const FontLoader = (THREE as any).FontLoader;
+
+// Simple AudioLoader wrapper
+class AudioLoader extends THREE.Loader {
+  override load(url: string, onLoad: (buffer: ArrayBuffer) => void, onProgress?: (e: ProgressEvent) => void, onError?: (e: ErrorEvent) => void) {
+    const request = new XMLHttpRequest();
+    request.open('GET', url, true);
+    request.responseType = 'arraybuffer';
+    request.onload = () => onLoad(request.response);
+    request.onprogress = onProgress as any;
+    request.onerror = onError as any;
+    request.send();
+    return request;
+  }
+}
 
 interface AssetManifest {
   geometry: Record<string, string>;      // key -> .glb path

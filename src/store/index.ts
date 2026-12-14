@@ -10,15 +10,18 @@ import type { ExperienceKey } from '../types/global';
 
 import type * as THREE from 'three';
 
+// WebGPURenderer not yet in @types/three
+type WebGPURenderer = any;
+
 interface WebGLSlice {
-  renderer: THREE.WebGLRenderer | THREE.WebGPURenderer | null;
+  renderer: THREE.WebGLRenderer | WebGPURenderer | null;
   camera: THREE.Camera | null;
   scene: THREE.Scene | null;
-  gl: THREE.WebGLRenderer | THREE.WebGPURenderer | null;
-  setRenderer: (r: THREE.WebGLRenderer | THREE.WebGPURenderer | null) => void;
+  gl: THREE.WebGLRenderer | WebGPURenderer | null;
+  setRenderer: (r: THREE.WebGLRenderer | WebGPURenderer | null) => void;
   setCamera: (c: THREE.Camera | null) => void;
   setScene: (s: THREE.Scene | null) => void;
-  setGL: (gl: THREE.WebGLRenderer | THREE.WebGPURenderer | null) => void;
+  setGL: (gl: THREE.WebGLRenderer | WebGPURenderer | null) => void;
 }
 
 interface AudioSlice {
@@ -108,7 +111,7 @@ interface Toast {
   duration?: number;
 }
 
-interface PerformanceSlice {
+interface PerformanceMetrics {
   fps: number;
   frameTime: number;
   drawCalls: number;
@@ -116,8 +119,11 @@ interface PerformanceSlice {
   gpuMemory: number;
   audioLatency: number;
   showHUD: boolean;
-  performance: PerformanceSlice; // Self-reference for convenience
-  updateMetrics: (metrics: Partial<PerformanceSlice>) => void;
+}
+
+interface PerformanceSlice extends PerformanceMetrics {
+  performance: PerformanceMetrics; // Copia plana para comodidad de lectura
+  updateMetrics: (metrics: Partial<PerformanceMetrics>) => void;
   toggleHUD: () => void;
 }
 
@@ -127,14 +133,14 @@ type AppStore = WebGLSlice & AudioSlice & AssetsSlice & MCPSlice & UISlice & Per
 
 // Initial state creators
 const createWebGLSlice = (set: any) => ({
-  renderer: null as THREE.WebGLRenderer | THREE.WebGPURenderer | null,
+  renderer: null as THREE.WebGLRenderer | WebGPURenderer | null,
   camera: null as THREE.Camera | null,
   scene: null as THREE.Scene | null,
-  gl: null as THREE.WebGLRenderer | THREE.WebGPURenderer | null,
-  setRenderer: (r: THREE.WebGLRenderer | THREE.WebGPURenderer | null) => set({ renderer: r }),
+  gl: null as THREE.WebGLRenderer | WebGPURenderer | null,
+  setRenderer: (r: THREE.WebGLRenderer | WebGPURenderer | null) => set({ renderer: r }),
   setCamera: (c: THREE.Camera | null) => set({ camera: c }),
   setScene: (s: THREE.Scene | null) => set({ scene: s }),
-  setGL: (gl: THREE.WebGLRenderer | THREE.WebGPURenderer | null) => set({ gl }),
+  setGL: (gl: THREE.WebGLRenderer | WebGPURenderer | null) => set({ gl }),
 });
 
 const createAudioSlice = (set: any) => ({
@@ -249,11 +255,27 @@ const createPerformanceSlice = (set: any) => {
     gpuMemory: 0,
     audioLatency: 0,
     showHUD: false,
-    updateMetrics: (metrics: Partial<PerformanceSlice>) => set(metrics),
-    toggleHUD: () => set((state: any) => ({ showHUD: !state.showHUD })),
+    performance: {
+      fps: 0,
+      frameTime: 0,
+      drawCalls: 0,
+      triangles: 0,
+      gpuMemory: 0,
+      audioLatency: 0,
+      showHUD: false,
+    } as PerformanceMetrics,
+    updateMetrics: (metrics: Partial<PerformanceMetrics>) =>
+      set((state: any) => ({
+        ...metrics,
+        performance: { ...state.performance, ...metrics },
+      })),
+    toggleHUD: () =>
+      set((state: any) => ({
+        showHUD: !state.showHUD,
+        performance: { ...state.performance, showHUD: !state.showHUD },
+      })),
   };
-  // Add self-reference after creation
-  (slice as any).performance = slice;
+
   return slice;
 };
 
@@ -261,7 +283,6 @@ const createExperienceSlice = (set: any) => ({
   current: 'genesis' as ExperienceKey,
   experience: 'genesis' as ExperienceKey,
   available: ['genesis', 'traicion', 'omega'] as ExperienceKey[],
-  experience: 'genesis' as ExperienceKey,
   setExperience: (exp: ExperienceKey) => set({ current: exp, experience: exp }),
   registerExperience: (exp: ExperienceKey) =>
     set((state: any) => {

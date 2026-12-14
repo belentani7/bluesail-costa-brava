@@ -31,7 +31,10 @@ export async function preprocessShader(
   // Collect all includes first
   const includes: Array<{ path: string; fullMatch: string }> = [];
   while ((match = includeRegex.exec(source)) !== null) {
-    includes.push({ path: match[1], fullMatch: match[0] });
+    const path = match[1];
+    if (path) {
+      includes.push({ path, fullMatch: match[0] });
+    }
   }
 
   // Load all includes

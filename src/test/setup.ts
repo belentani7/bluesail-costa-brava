@@ -27,7 +27,7 @@ global.IntersectionObserver = class IntersectionObserver {
 // Mock de matchMedia
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
-  value: vi.fn().mockImplementation(query => ({
+  value: vi.fn().mockImplementation((query: string) => ({
     matches: false,
     media: query,
     onchange: null,
@@ -36,12 +36,12 @@ Object.defineProperty(window, 'matchMedia', {
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
     dispatchEvent: vi.fn(),
-  })),
+  } as MediaQueryList)),
 });
 
 // Mock de requestAnimationFrame
-global.requestAnimationFrame = vi.fn(cb => setTimeout(cb, 16));
-global.cancelAnimationFrame = vi.fn(id => clearTimeout(id));
+global.requestAnimationFrame = vi.fn((cb: FrameRequestCallback) => setTimeout(cb, 16) as unknown as number);
+global.cancelAnimationFrame = vi.fn((id: number) => clearTimeout(id));
 
 // Mock de crypto.randomUUID
 Object.defineProperty(global, 'crypto', {

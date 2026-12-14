@@ -12,12 +12,22 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-// ChromaticAberrationShader moved in newer three versions
-import { ChromaticAberrationShader } from 'three/addons/shaders/ChromaticAberrationShader.js';
+// ChromaticAberrationShader - define inline since it moved
+const ChromaticAberrationShader = {
+  uniforms: {
+    tDiffuse: { value: null },
+    offset: { value: 0.001 },
+  },
+  vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float offset; varying vec2 vUv; void main() { vec2 uv = vUv; vec4 tex = texture2D(tDiffuse, uv); vec4 r = texture2D(tDiffuse, uv + vec2(offset, 0.0)); vec4 b = texture2D(tDiffuse, uv - vec2(offset, 0.0)); gl_FragColor = vec4(r.r, tex.g, b.b, tex.a); }`,
+};
 import { useStore } from '../store';
 import type { ExperienceKey } from '../types/global';
 import { preprocessShaderObject, preloadCommonIncludes } from '../utils/shaderPreprocessor';
 import type { PerspectiveCamera, OrthographicCamera } from 'three';
+
+// Type for WebGPU renderer (not in @types/three yet)
+type WebGPURenderer = any;
 
 // ── HYPERGL: DPR adaptativo y niveles de postprocessing ────────────────
 
@@ -28,7 +38,7 @@ interface QualityLevel {
   shadowMap: boolean;
 }
 
-function getQualityLevel(gl: THREE.WebGLRenderer | THREE.WebGPURenderer): QualityLevel {
+function getQualityLevel(gl: THREE.WebGLRenderer | WebGPURenderer): QualityLevel {
   const hwConcurrency = navigator.hardwareConcurrency || 4;
   const isMobile = /Mobi|Android/i.test(navigator.userAgent);
   const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.0 : 1.5);
@@ -175,7 +185,7 @@ const EXPERIENCE_CONFIGS: Record<ExperienceKey, ExperienceConfig> = {
 
 // ── Loaders configurados ──────────────────────────────────────────────
 
-const createGLTFLoader = (renderer: THREE.WebGLRenderer | THREE.WebGPURenderer) => {
+const createGLTFLoader = (renderer: THREE.WebGLRenderer | WebGPURenderer) => {
   const loader = new GLTFLoader();
   loader.setDRACOLoader(new DRACOLoader().setDecoderPath('/vendor/draco/'));
   loader.setMeshoptDecoder(MeshoptDecoder);
@@ -188,7 +198,7 @@ const createGLTFLoader = (renderer: THREE.WebGLRenderer | THREE.WebGPURenderer) 
 // ── Hook Principal ────────────────────────────────────────────────────
 
 export function useWebGL(experience: ExperienceKey) {
-  const { scene, camera, setRenderer, setCamera, setScene, performance: perfStore } = useStore();
+  const { scene, camera, setRenderer, setCamera, setScene } = useStore();
   const config = EXPERIENCE_CONFIGS[experience];
   const experienceRef = useRef<THREE.Group | null>(null);
   const loaderRef = useRef<ReturnType<typeof createGLTFLoader> | null>(null);
@@ -256,12 +266,12 @@ export function useWebGL(experience: ExperienceKey) {
 
   // Post-processing setup
   const setupPostProcessing = useCallback((
-    renderer: THREE.WebGLRenderer | THREE.WebGPURenderer,
+    renderer: THREE.WebGLRenderer | WebGPURenderer,
     scene: THREE.Scene,
     camera: THREE.Camera,
     quality: QualityLevel
   ) => {
-    const composer = new EffectComposer(renderer);
+    const composer = new EffectComposer(renderer as THREE.WebGLRenderer);
     composer.addPass(new RenderPass(scene, camera));
 
     if (quality.postProcessing === 'high') {
@@ -277,7 +287,7 @@ export function useWebGL(experience: ExperienceKey) {
 
       // Chromatic aberration (subtle)
       const aberrationPass = new ShaderPass(ChromaticAberrationShader);
-      aberrationPass.uniforms['offset'].value = 0.001;
+      (aberrationPass.uniforms as any)['offset'].value = 0.001;
       composer.addPass(aberrationPass);
     } else if (quality.postProcessing === 'low') {
       // Solo bloom ligero
@@ -365,7 +375,7 @@ export function useWebGL(experience: ExperienceKey) {
       const fps = frameCountRef.current * 1000 / (now - lastTimeRef.current);
       const frameTime = (now - lastTimeRef.current) / frameCountRef.current;
 
-      perfStore.updateMetrics({
+      useStore.getState().updateMetrics({
         fps,
         frameTime,
         drawCalls: gl.info.render.calls,
@@ -464,7 +474,7 @@ function disposeThreeObject(obj: THREE.Object3D) {
   });
 }
 
-function estimateGPUMemory(renderer: THREE.WebGLRenderer | THREE.WebGPURenderer): number {
+function estimateGPUMemory(renderer: THREE.WebGLRenderer | WebGPURenderer): number {
   const info = renderer.info;
   let mem = 0;
   mem += info.memory.geometries * 10000;
@@ -522,11 +532,12 @@ export function useComputeShader(experience: ExperienceKey) {
 
   useEffect(() => {
     if (!config || !config.shaderPaths.compute || loadingRef.current) return;
+    const computePath = config.shaderPaths.compute;
     loadingRef.current = true;
 
     const loadCompute = async () => {
       try {
-        const compute = await fetch(config.shaderPaths.compute).then(r => r.text());
+        const compute = await fetch(computePath).then(r => r.text());
         computeRef.current = compute;
         loadingRef.current = false;
       } catch (error) {

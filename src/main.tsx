@@ -26,9 +26,9 @@ class GlobalErrorBoundary extends React.Component<
   { children: React.ReactNode },
   { hasError: boolean; error: Error | null }
 > {
-  state = { hasError: false, error: null };
+  override state = { hasError: false, error: null as Error | null };
 
-  static override getDerivedStateFromError(error: Error) {
+  static getDerivedStateFromError(error: Error) {
     return { hasError: true, error };
   }
 
@@ -50,7 +50,7 @@ class GlobalErrorBoundary extends React.Component<
               ⚠️ Error Crítico
             </h1>
             <p style={{ marginBottom: '1.5rem', maxWidth: '500px', margin: '0 auto 1.5rem' }}>
-              {this.state.error?.message || 'Error desconocido'}
+              {this.state.error?.message ?? 'Error desconocido'}
             </p>
             <button
               onClick={() => window.location.reload()}
