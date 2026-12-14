@@ -1,48 +1,94 @@
 {
   "name": "bluesail-costa-brava",
   "version": "2.0.0",
-  "description": "Bluesail Costa Brava — Catamaran tours, private charters & VIP boat parties. Modular, accessible, multi-language.",
   "private": true,
+  "description": "Bluesail Costa Brava \u2014 Catamaran tours, private charters & VIP boat parties. Modular, accessible, multi-language.",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc && vite build",
+    "build:prod": "tsc && vite build --mode production",
     "preview": "vite preview",
-    "lint:js": "eslint src/assets/js --max-warnings 0",
-    "lint:css": "stylelint src/assets/css",
-    "test:a11y": "pa11y-ci --config .pa11yci.json",
-    "test:lighthouse": "lighthouse-ci autorun",
-    "test": "node --test tests/*.test.mjs"
-  },
-  "keywords": [
-    "bluesail",
-    "costa-brava",
-    "catamaran",
-    "charter",
-    "boat-party",
-    "webgl",
-    "threejs",
-    "accessible"
-  ],
-  "author": "BELENTANI",
-  "license": "MIT",
-  "devDependencies": {
-    "@lhci/cli": "^0.12.0",
-    "eslint": "^8.56.0",
-    "pa11y-ci": "^2.3.3",
-    "rollup-plugin-visualizer": "^5.12.0",
-    "stylelint": "^16.0.0",
-    "stylelint-config-standard": "^36.0.0",
-    "vite": "^5.0.0",
-    "vite-plugin-compression": "^0.5.1",
-    "vite-plugin-pwa": "^0.20.0"
-  },
-  "engines": {
-    "node": ">=18.0.0"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --ext ts,tsx --max-warnings 0",
+    "lint:fix": "eslint . --ext ts,tsx --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css,scss,html}\"",
+    "check:format": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,css,scss,html}\"",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "clean": "rimraf dist build node_modules/.vite"
   },
   "dependencies": {
-    "gsap": "^3.15.1",
-    "idb": "^8.0.4",
-    "three": "^0.187.0"
+    "three": "0.187.0",
+    "gsap": "^3.12.5",
+    "zustand": "^4.5.0",
+    "@react-three/fiber": "^8.15.0",
+    "@react-three/drei": "^9.90.0",
+    "@react-three/postprocessing": "^2.16.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.1.0",
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/three": "^0.187.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "@vitejs/plugin-react": "^4.2.0",
+    "eslint": "^8.55.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "jsdom": "^22.1.0",
+    "prettier": "^3.1.0",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.0",
+    "vite": "^5.0.0",
+    "vite-plugin-glsl": "^1.3.0",
+    "vite-plugin-compression": "^0.5.1",
+    "vitest": "^1.0.0",
+    "@vitest/coverage-v8": "^1.0.0",
+    "playwright": "^1.40.0",
+    "@playwright/test": "^1.40.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "prettier": {
+    "singleQuote": true,
+    "trailingComma": "es5",
+    "tabWidth": 2,
+    "semi": true,
+    "printWidth": 100,
+    "bracketSpacing": true,
+    "arrowParens": "avoid",
+    "endOfLine": "lf"
+  },
+  "belentani": {
+    "projectType": "webgl-experience",
+    "renderer": "webgpu",
+    "threeVersion": "0.187.0",
+    "offlineFirst": true,
+    "vendorPath": "vendor/",
+    "assetsPath": "public/assets/",
+    "shadersPath": "src/shaders/",
+    "audioWorkletPath": "src/audio/worklets/",
+    "textureFormat": "ktx2",
+    "geometryFormat": "glb",
+    "compression": {
+      "geometry": "meshopt",
+      "texture": "basisu_etc1s"
+    },
+    "performance": {
+      "maxDrawCalls": 100,
+      "maxTriangles": 150000,
+      "maxTextureMemoryMB": 256,
+      "targetFPS": 60
+    }
   }
 }
