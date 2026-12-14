@@ -481,7 +481,7 @@ export function useShader(experience: ExperienceKey) {
   const loadingRef = useRef<boolean>(false);
 
   useEffect(() => {
-    if (loadingRef.current) return;
+    if (!config || loadingRef.current) return;
     loadingRef.current = true;
 
     const loadShaders = async () => {
@@ -504,7 +504,7 @@ export function useShader(experience: ExperienceKey) {
       }
     };
     loadShaders();
-  }, [experience, config.shaderPaths]);
+  }, [experience, config?.shaderPaths]);
 
   return {
     vertex: vertexRef.current,
@@ -521,7 +521,7 @@ export function useComputeShader(experience: ExperienceKey) {
   const loadingRef = useRef<boolean>(false);
 
   useEffect(() => {
-    if (!config.shaderPaths.compute || loadingRef.current) return;
+    if (!config || !config.shaderPaths.compute || loadingRef.current) return;
     loadingRef.current = true;
 
     const loadCompute = async () => {
@@ -535,7 +535,7 @@ export function useComputeShader(experience: ExperienceKey) {
       }
     };
     loadCompute();
-  }, [experience, config.shaderPaths.compute]);
+  }, [experience, config?.shaderPaths.compute]);
 
   return {
     compute: computeRef.current,

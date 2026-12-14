@@ -5,7 +5,8 @@ import { useStore } from '../store';
 import { PerformanceMonitor } from '../components/webgl/PerformanceMonitor';
 
 export const ExperienceGenesis = () => {
-  const { performance } = useStore();
+  // Access performance metrics from store (not a separate object)
+  const { fps, frameTime, drawCalls, triangles, gpuMemory, audioLatency, showHUD } = useStore();
   
   return (
     <div style={{

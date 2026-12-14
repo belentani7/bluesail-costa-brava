@@ -5,7 +5,7 @@ import { useStore } from '../store';
 import { PerformanceMonitor } from '../components/webgl/PerformanceMonitor';
 
 export const ExperienceTraicion = () => {
-  const { performance } = useStore();
+  const { fps, frameTime, drawCalls, triangles, gpuMemory, audioLatency, showHUD } = useStore();
   
   return (
     <div style={{
