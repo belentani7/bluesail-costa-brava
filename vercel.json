@@ -3,10 +3,10 @@
   "name": "bluesail-costa-brava",
   "regions": ["cdg1"],
   "framework": "vite",
-  "buildCommand": "npm run build",
+  "buildCommand": "pnpm exec vite build",
   "outputDirectory": "dist",
   "devCommand": "npm run dev",
-  "installCommand": "npm ci",
+  "installCommand": "pnpm install --frozen-lockfile",
   "headers": [
     {
       "source": "/(.*)",
