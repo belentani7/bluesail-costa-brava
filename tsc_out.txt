@@ -1,0 +1,78 @@
+src/App.tsx(6,33): error TS2307: Cannot find module 'react-hotkeys-hook' or its corresponding type declarations.
+src/App.tsx(11,10): error TS2614: Module '"./components/ui/Toaster"' has no exported member 'Toaster'. Did you mean to use 'import Toaster from "./components/ui/Toaster"' instead?
+src/App.tsx(46,35): error TS2339: Property 'performance' does not exist on type 'AppStore'.
+src/App.tsx(72,12): error TS2339: Property 'physicallyCorrectLights' does not exist on type 'WebGLRenderer'.
+src/App.tsx(74,9): error TS2322: Type '"ACESFilmic"' is not assignable to type 'ToneMapping'.
+src/App.tsx(77,9): error TS2322: Type '"PCFSoftShadowMap"' is not assignable to type 'ShadowMapType'.
+src/App.tsx(89,11): error TS2339: Property 'experience' does not exist on type 'AppStore'.
+src/App.tsx(89,38): error TS2339: Property 'ui' does not exist on type 'AppStore'.
+src/App.tsx(89,42): error TS2339: Property 'performance' does not exist on type 'AppStore'.
+src/App.tsx(159,11): error TS2339: Property 'performance' does not exist on type 'AppStore'.
+src/components/webgl/PerformanceMonitor.tsx(4,26): error TS2307: Cannot find module '../store' or its corresponding type declarations.
+src/experiences/genesis.tsx(8,11): error TS2339: Property 'performance' does not exist on type 'AppStore'.
+src/experiences/omega.tsx(8,11): error TS2339: Property 'performance' does not exist on type 'AppStore'.
+src/experiences/traicion.tsx(8,11): error TS2339: Property 'performance' does not exist on type 'AppStore'.
+src/hooks/useAssets.ts(82,21): error TS2339: Property 'FontLoader' does not exist on type 'typeof import("C:/Users/USER/Documents/PROYECTOS/bluesail-costa-brava/node_modules/@types/three/build/three.module")'.
+src/hooks/useAssets.ts(90,13): error TS2339: Property 'gl' does not exist on type 'AppStore'.
+src/hooks/useAssets.ts(100,12): error TS2339: Property 'detectGPU' does not exist on type 'KTX2Loader'.
+src/hooks/useAssets.ts(104,10): error TS2339: Property 'detectGPU' does not exist on type 'KTX2Loader'.
+src/hooks/useAssets.ts(285,43): error TS7006: Parameter 'k' implicitly has an 'any' type.
+src/hooks/useAssets.ts(285,46): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/hooks/useAssets.ts(286,41): error TS7006: Parameter 'k' implicitly has an 'any' type.
+src/hooks/useAssets.ts(286,44): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/hooks/useAssets.ts(302,66): error TS2554: Expected 2-3 arguments, but got 4.
+src/hooks/useAssets.ts(349,64): error TS2554: Expected 2-3 arguments, but got 4.
+src/hooks/useAssets.ts(374,42): error TS2694: Namespace '"C:/Users/USER/Documents/PROYECTOS/bluesail-costa-brava/node_modules/@types/three/build/three.module"' has no exported member 'Font'.
+src/hooks/useAssets.ts(417,3): error TS4114: This member must have an 'override' modifier because it overrides a member in the base class 'Loader<unknown, string>'.
+src/hooks/useAudio.ts(294,28): error TS2532: Object is possibly 'undefined'.
+src/hooks/useWebGL.ts(15,43): error TS2307: Cannot find module 'three/addons/shaders/ChromaticAberrationShader.js' or its corresponding type declarations.
+src/hooks/useWebGL.ts(17,15): error TS2305: Module '"../types/global"' has no exported member 'ExperienceKey'.
+src/hooks/useWebGL.ts(183,8): error TS2339: Property 'detectGPU' does not exist on type 'KTX2Loader'.
+src/hooks/useWebGL.ts(191,60): error TS2339: Property 'performance' does not exist on type 'AppStore'.
+src/hooks/useWebGL.ts(225,9): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(226,33): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(227,17): error TS2339: Property 'fov' does not exist on type 'Camera & { manual?: boolean | undefined; }'.
+  Property 'fov' does not exist on type 'OrthographicCamera & { manual?: boolean | undefined; }'.
+src/hooks/useWebGL.ts(227,23): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(228,24): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(229,23): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(234,8): error TS2339: Property 'physicallyCorrectLights' does not exist on type 'WebGLRenderer'.
+src/hooks/useWebGL.ts(243,9): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(277,7): error TS2532: Object is possibly 'undefined'.
+src/hooks/useWebGL.ts(301,57): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(314,67): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(316,48): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(328,12): error TS2339: Property 'detectGPU' does not exist on type 'KTX2Loader'.
+src/hooks/useWebGL.ts(330,51): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(410,17): error TS2339: Property 'aspect' does not exist on type 'Camera & { manual?: boolean | undefined; }'.
+  Property 'aspect' does not exist on type 'OrthographicCamera & { manual?: boolean | undefined; }'.
+src/hooks/useWebGL.ts(487,17): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(488,17): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(504,19): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(521,10): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(526,37): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(526,37): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(input: string | URL | Request, init?: RequestInit | undefined): Promise<Response>', gave the following error.
+    Argument of type 'string | undefined' is not assignable to parameter of type 'string | URL | Request'.
+      Type 'undefined' is not assignable to type 'string | URL | Request'.
+  Overload 2 of 2, '(input: URL | RequestInfo, init?: RequestInit | undefined): Promise<Response>', gave the following error.
+    Argument of type 'string | undefined' is not assignable to parameter of type 'URL | RequestInfo'.
+      Type 'undefined' is not assignable to type 'URL | RequestInfo'.
+src/hooks/useWebGL.ts(535,19): error TS18048: 'config' is possibly 'undefined'.
+src/main.tsx(6,50): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/main.tsx(7,36): error TS2307: Cannot find module '@tanstack/react-query-devtools' or its corresponding type declarations.
+src/main.tsx(43,3): error TS4114: This member must have an 'override' modifier because it overrides a member in the base class 'Component<{ children: ReactNode; }, { hasError: boolean; error: Error | null; }, any>'.
+src/main.tsx(49,3): error TS4114: This member must have an 'override' modifier because it overrides a member in the base class 'Component<{ children: ReactNode; }, { hasError: boolean; error: Error | null; }, any>'.
+src/main.tsx(54,3): error TS4114: This member must have an 'override' modifier because it overrides a member in the base class 'Component<{ children: ReactNode; }, { hasError: boolean; error: Error | null; }, any>'.
+src/main.tsx(67,34): error TS2339: Property 'message' does not exist on type 'never'.
+src/store/index.ts(6,15): error TS2305: Module '"../types/global"' has no exported member 'ExperienceKey'.
+src/store/index.ts(264,17): error TS2322: Type '{ current: ExperienceKey; available: ExperienceKey[]; setExperience: (exp: ExperienceKey) => any; registerExperience: (exp: ExperienceKey) => any; fps: number; frameTime: number; drawCalls: number; ... 41 more ...; setScene: (s: any) => any; }' is not assignable to type 'AppStore'.
+  Type '{ current: ExperienceKey; available: ExperienceKey[]; setExperience: (exp: ExperienceKey) => any; registerExperience: (exp: ExperienceKey) => any; fps: number; frameTime: number; drawCalls: number; ... 41 more ...; setScene: (s: any) => any; }' is not assignable to type 'AssetsSlice'.
+    Types of property 'loading' are incompatible.
+      Type 'Set<unknown>' is not assignable to type 'Set<string>'.
+        Type 'unknown' is not assignable to type 'string'.
+src/test/setup.ts(15,1): error TS2322: Type 'typeof IntersectionObserver' is not assignable to type '{ new (callback: IntersectionObserverCallback, options?: IntersectionObserverInit | undefined): IntersectionObserver; prototype: IntersectionObserver; }'.
+  Types of property 'prototype' are incompatible.
+    Type 'IntersectionObserver' is missing the following properties from type 'IntersectionObserver': root, rootMargin, thresholds, takeRecords
+src/utils/shaderPreprocessor.ts(34,21): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.

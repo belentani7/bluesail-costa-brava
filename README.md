@@ -328,3 +328,8 @@ All rights reserved © 2024-2026 Pedro Marcos Santos Belentani. Proprietary — 
 
 **Made with ⛵ on the Costa Brava**  
 Built by [BELENTANI](https://belentani.es) using Vite, Three.js, GSAP, and modern CSS.
+
+## 🌌 Módulo Integrado BELENTANI MAX+ (Tutor IA, Voz Humana y Terminal Win)
+- **Tutor IA Adaptativo**: Asistencia pedagógica y técnica integrada.
+- **Voz Humana de Artista**: Síntesis de voz con perfil Belentani (andrógino sutil, close-mic, -14 LUFS).
+- **Terminal Windows 11 Simulada**: Interfaz de comandos interactiva integrada.

@@ -386,7 +386,7 @@ export class BookingConfigurator {
     }
 
     // Update WhatsApp link
-    this.updateWhatsAppLink(data);
+    this.updateEmailLink(data);
   }
 
   updateBoardingPass(data) {
@@ -405,8 +405,8 @@ export class BookingConfigurator {
     if (bpAmount) bpAmount.textContent = data.amount;
   }
 
-  updateWhatsAppLink(data) {
-    const link = $('#whatsapp-capitania-link');
+  updateEmailLink(data) {
+    const link = $('#booking-email-link');
     if (!link) return;
 
     const message = [
@@ -421,7 +421,7 @@ export class BookingConfigurator {
       `Titular: ${this.state.holder || '—'}`
     ].filter(Boolean).join('\n');
 
-    link.href = `https://wa.me/34600000000?text=${encodeURIComponent(message)}`;
+    link.href = `mailto:info@bluesailcostabrava.com?subject=Consulta%20BlueSail&body=${encodeURIComponent(message)}`;
   }
 
   getVesselName(id) {
@@ -481,8 +481,6 @@ export class BookingConfigurator {
       detail: { type, state: { ...this.state } }
     }));
 
-    // Analytics / tracking could go here
-    console.log('[Booking] Submitted:', { type, state: this.state });
   }
 
   validateForm() {

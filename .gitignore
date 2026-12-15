@@ -134,9 +134,3 @@ public/vendor/
 *.temp
 *.orig
 *.rej
-log.txt
-tsc_out.txt
-tsc2.txt
-install.log
-install1.log
-install_ts.log

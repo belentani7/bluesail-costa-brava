@@ -362,12 +362,12 @@
                   <div id="sum-partner-row" class="summary-row summary-partner"><span class="summary-row-label" data-i18n="booking.summary.rows.partner">Descuento El Racó (-10%)</span><strong id="sum-partner-disc" class="summary-row-value">-0,00 €</strong></div>
                 </div>
                 <div class="summary-total"><span class="summary-total-label" data-i18n="booking.summary.total">TOTAL TRAVESÍA</span><strong id="sum-total" class="summary-total-value">96,00 €</strong></div>
-                <div class="summary-whatsapp"><a id="whatsapp-capitania-link" class="whatsapp-link" href="https://wa.me/34600000000" target="_blank" rel="noopener" data-i18n="booking.summary.whatsapp">Consultar directamente por WhatsApp a Capitanía</a></div>
+                <div class="summary-whatsapp"><a id="booking-email-link" class="whatsapp-link" href="mailto:info@bluesailcostabrava.com">Consultar disponibilidad por correo</a></div>
                 <button id="copy" class="btn btn-ghost btn-sm" type="button">Copiar resumen</button>
               </div>
 
               <div id="boarding-pass-card" class="boarding-pass hidden">
-                <div class="boarding-pass-header"><div class="boarding-pass-brand"><span class="boarding-pass-label">CARTA DE EMBARQUE OFICIAL</span><strong class="boarding-pass-name">BLUESAIL</strong></div><div class="boarding-pass-locator"><span class="boarding-pass-locator-label">LOCALIZADOR</span><strong id="bp-locator" class="boarding-pass-locator-value">BS-2026-0000</strong></div></div>
+                <div class="boarding-pass-header"><div class="boarding-pass-brand"><span class="boarding-pass-label">RESUMEN DE SOLICITUD</span><strong class="boarding-pass-name">BLUESAIL</strong></div><div class="boarding-pass-locator"><span class="boarding-pass-locator-label">LOCALIZADOR</span><strong id="bp-locator" class="boarding-pass-locator-value">BS-2026-0000</strong></div></div>
                 <div class="boarding-pass-grid">
                   <div><span class="boarding-pass-field-label">EMBARCACIÓN</span><strong id="bp-vessel">Sensation</strong></div>
                   <div><span class="boarding-pass-field-label">PUERTO &amp; HORA</span><strong id="bp-port">Blanes · 10:30</strong></div>
@@ -375,7 +375,7 @@
                   <div><span class="boarding-pass-field-label">PASAJE &amp; MENÚ</span><strong id="bp-pax">2 Ad</strong></div>
                   <div><span class="boarding-pass-field-label">IMPORTE TOTAL</span><strong id="bp-amount">96,00 €</strong></div>
                 </div>
-                <p class="small">Presentar 25 min antes en el punto de embarque.</p>
+                <p class="small">Solicitud pendiente de confirmación por el operador.</p>
                 <button class="btn btn-ghost btn-sm" type="button" onclick="window.print()">Imprimir Carta</button>
               </div>
             </aside>
@@ -481,5 +481,7 @@
     </div>
 
     <script type="module" src="./assets/js/main.js"></script>
-  </body>
+  
+<div style="position:fixed;bottom:20px;right:20px;background:#090D16;border:1px solid #00FF9D;color:#f0f0f0;padding:12px 18px;border-radius:12px;font-family:system-ui,sans-serif;z-index:99999;box-shadow:0 8px 32px rgba(0,255,157,0.2);display:flex;align-items:center;gap:12px;"><div style="width:10px;height:10px;background:#00FF9D;border-radius:50%;box-shadow:0 0 10px #00FF9D;"></div><span style="font-size:13px;font-weight:600;">BELENTANI MAX+ | Tutor IA & Terminal</span></div>
+</body>
 </html>

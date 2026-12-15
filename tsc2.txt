@@ -1,0 +1,93 @@
+src/App.tsx(5,24): error TS2307: Cannot find module '@react-three/fiber' or its corresponding type declarations.
+src/App.tsx(10,10): error TS2614: Module '"./components/ui/Toaster"' has no exported member 'Toaster'. Did you mean to use 'import Toaster from "./components/ui/Toaster"' instead?
+src/App.tsx(43,25): error TS2552: Cannot find name 'useReducedMotion'. Did you mean 'reducedMotion'?
+src/App.tsx(44,35): error TS2339: Property 'performance' does not exist on type 'AppStore'.
+src/App.tsx(58,9): error TS2578: Unused '@ts-expect-error' directive.
+src/App.tsx(64,21): error TS7031: Binding element 'gl' implicitly has an 'any' type.
+src/App.tsx(64,25): error TS7031: Binding element 'camera' implicitly has an 'any' type.
+src/App.tsx(78,25): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/App.tsx(87,11): error TS2339: Property 'experience' does not exist on type 'AppStore'.
+src/App.tsx(87,38): error TS2339: Property 'ui' does not exist on type 'AppStore'.
+src/App.tsx(87,42): error TS2339: Property 'performance' does not exist on type 'AppStore'.
+src/App.tsx(88,25): error TS2552: Cannot find name 'useReducedMotion'. Did you mean 'reducedMotion'?
+src/components/webgl/PerformanceMonitor.tsx(4,26): error TS2307: Cannot find module '../store' or its corresponding type declarations.
+src/experiences/genesis.tsx(8,11): error TS2339: Property 'performance' does not exist on type 'AppStore'.
+src/experiences/omega.tsx(8,11): error TS2339: Property 'performance' does not exist on type 'AppStore'.
+src/experiences/traicion.tsx(8,11): error TS2339: Property 'performance' does not exist on type 'AppStore'.
+src/hooks/useAssets.ts(6,24): error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/USER/node_modules/.pnpm/three@0.187.0/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  There are types at 'C:/Users/USER/Documents/PROYECTOS/bluesail-costa-brava/node_modules/@types/three/index.d.ts', but this result could not be resolved when respecting package.json "exports". The '@types/three' library may need to update its package.json or typings.
+src/hooks/useAssets.ts(11,23): error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/USER/node_modules/.pnpm/three@0.187.0/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  There are types at 'C:/Users/USER/Documents/PROYECTOS/bluesail-costa-brava/node_modules/@types/three/index.d.ts', but this result could not be resolved when respecting package.json "exports". The '@types/three' library may need to update its package.json or typings.
+src/hooks/useAssets.ts(90,13): error TS2339: Property 'gl' does not exist on type 'AppStore'.
+src/hooks/useAssets.ts(100,12): error TS2339: Property 'detectGPU' does not exist on type 'KTX2Loader'.
+src/hooks/useAssets.ts(104,10): error TS2339: Property 'detectGPU' does not exist on type 'KTX2Loader'.
+src/hooks/useAssets.ts(121,50): error TS2339: Property 'loadAsync' does not exist on type 'GLTFLoader'.
+src/hooks/useAssets.ts(121,67): error TS7006: Parameter 'xhr' implicitly has an 'any' type.
+src/hooks/useAssets.ts(134,28): error TS7006: Parameter 'child' implicitly has an 'any' type.
+src/hooks/useAssets.ts(166,53): error TS2339: Property 'loadAsync' does not exist on type 'KTX2Loader'.
+src/hooks/useAssets.ts(285,43): error TS7006: Parameter 'k' implicitly has an 'any' type.
+src/hooks/useAssets.ts(285,46): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/hooks/useAssets.ts(286,41): error TS7006: Parameter 'k' implicitly has an 'any' type.
+src/hooks/useAssets.ts(286,44): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/hooks/useAssets.ts(302,66): error TS2554: Expected 2-3 arguments, but got 4.
+src/hooks/useAssets.ts(349,64): error TS2554: Expected 2-3 arguments, but got 4.
+src/hooks/useAudio.ts(294,28): error TS2532: Object is possibly 'undefined'.
+src/hooks/useWebGL.ts(5,47): error TS2307: Cannot find module '@react-three/fiber' or its corresponding type declarations.
+src/hooks/useWebGL.ts(6,24): error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/USER/node_modules/.pnpm/three@0.187.0/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  There are types at 'C:/Users/USER/Documents/PROYECTOS/bluesail-costa-brava/node_modules/@types/three/index.d.ts', but this result could not be resolved when respecting package.json "exports". The '@types/three' library may need to update its package.json or typings.
+src/hooks/useWebGL.ts(15,43): error TS2307: Cannot find module 'three/addons/shaders/ChromaticAberrationShader.js' or its corresponding type declarations.
+src/hooks/useWebGL.ts(17,15): error TS2305: Module '"../types/global"' has no exported member 'ExperienceKey'.
+src/hooks/useWebGL.ts(183,8): error TS2339: Property 'detectGPU' does not exist on type 'KTX2Loader'.
+src/hooks/useWebGL.ts(191,60): error TS2339: Property 'performance' does not exist on type 'AppStore'.
+src/hooks/useWebGL.ts(225,9): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(226,33): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(227,23): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(228,24): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(229,23): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(243,9): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(277,7): error TS2532: Object is possibly 'undefined'.
+src/hooks/useWebGL.ts(301,47): error TS2339: Property 'loadAsync' does not exist on type 'GLTFLoader'.
+src/hooks/useWebGL.ts(301,57): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(305,35): error TS7006: Parameter 'child' implicitly has an 'any' type.
+src/hooks/useWebGL.ts(314,38): error TS7006: Parameter 'mat' implicitly has an 'any' type.
+src/hooks/useWebGL.ts(314,67): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(316,48): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(328,12): error TS2339: Property 'detectGPU' does not exist on type 'KTX2Loader'.
+src/hooks/useWebGL.ts(330,51): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(357,13): error TS7006: Parameter 'state' implicitly has an 'any' type.
+src/hooks/useWebGL.ts(357,20): error TS7006: Parameter 'delta' implicitly has an 'any' type.
+src/hooks/useWebGL.ts(452,17): error TS7006: Parameter 'child' implicitly has an 'any' type.
+src/hooks/useWebGL.ts(456,32): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/hooks/useWebGL.ts(487,17): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(488,17): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(504,19): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(521,10): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(526,37): error TS18048: 'config' is possibly 'undefined'.
+src/hooks/useWebGL.ts(526,37): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'URL | RequestInfo'.
+  Type 'undefined' is not assignable to type 'URL | RequestInfo'.
+src/hooks/useWebGL.ts(535,19): error TS18048: 'config' is possibly 'undefined'.
+src/main.tsx(6,50): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/main.tsx(7,36): error TS2307: Cannot find module '@tanstack/react-query-devtools' or its corresponding type declarations.
+src/main.tsx(43,3): error TS4114: This member must have an 'override' modifier because it overrides a member in the base class 'Component<{ children: ReactNode; }, { hasError: boolean; error: Error | null; }, any>'.
+src/main.tsx(49,3): error TS4114: This member must have an 'override' modifier because it overrides a member in the base class 'Component<{ children: ReactNode; }, { hasError: boolean; error: Error | null; }, any>'.
+src/main.tsx(54,3): error TS4114: This member must have an 'override' modifier because it overrides a member in the base class 'Component<{ children: ReactNode; }, { hasError: boolean; error: Error | null; }, any>'.
+src/main.tsx(67,34): error TS2339: Property 'message' does not exist on type 'never'.
+src/store/index.ts(6,15): error TS2305: Module '"../types/global"' has no exported member 'ExperienceKey'.
+src/store/index.ts(264,17): error TS2322: Type '{ current: ExperienceKey; available: ExperienceKey[]; setExperience: (exp: ExperienceKey) => any; registerExperience: (exp: ExperienceKey) => any; fps: number; frameTime: number; drawCalls: number; ... 41 more ...; setScene: (s: any) => any; }' is not assignable to type 'AppStore'.
+  Type '{ current: ExperienceKey; available: ExperienceKey[]; setExperience: (exp: ExperienceKey) => any; registerExperience: (exp: ExperienceKey) => any; fps: number; frameTime: number; drawCalls: number; ... 41 more ...; setScene: (s: any) => any; }' is not assignable to type 'AssetsSlice'.
+    Types of property 'loading' are incompatible.
+      Type 'Set<unknown>' is not assignable to type 'Set<string>'.
+        Type 'unknown' is not assignable to type 'string'.
+src/test/setup.ts(5,20): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/test/setup.ts(8,1): error TS2304: Cannot find name 'global'.
+src/test/setup.ts(15,1): error TS2304: Cannot find name 'global'.
+src/test/setup.ts(24,37): error TS7006: Parameter 'query' implicitly has an 'any' type.
+src/test/setup.ts(37,1): error TS2304: Cannot find name 'global'.
+src/test/setup.ts(37,38): error TS7006: Parameter 'cb' implicitly has an 'any' type.
+src/test/setup.ts(38,1): error TS2304: Cannot find name 'global'.
+src/test/setup.ts(38,37): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/test/setup.ts(41,23): error TS2304: Cannot find name 'global'.
+src/utils/shaderPreprocessor.ts(4,24): error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/USER/node_modules/.pnpm/three@0.187.0/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  There are types at 'C:/Users/USER/Documents/PROYECTOS/bluesail-costa-brava/node_modules/@types/three/index.d.ts', but this result could not be resolved when respecting package.json "exports". The '@types/three' library may need to update its package.json or typings.
+src/utils/shaderPreprocessor.ts(34,21): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.

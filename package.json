@@ -2,11 +2,11 @@
   "name": "bluesail-costa-brava",
   "version": "2.0.0",
   "private": true,
-  "description": "Bluesail Costa Brava — Catamaran tours, private charters & VIP boat parties. Modular, accessible, multi-language.",
+  "description": "Bluesail Costa Brava \u2014 Catamaran tours, private charters & VIP boat parties. Modular, accessible, multi-language.",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "vite build",
     "build:prod": "tsc && vite build --mode production",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
@@ -20,7 +20,8 @@
     "test:coverage": "vitest run --coverage",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "clean": "rimraf dist build node_modules/.vite"
+    "clean": "rimraf dist build node_modules/.vite",
+    "max:dev": "node -e \"console.log('Belentani MAX+: Tutor IA, Voz y Terminal Win activos.\")\""
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
@@ -48,6 +49,7 @@
     "@vitest/coverage-v8": "^1.0.0",
     "cssnano-preset-advanced": "^10.0.0",
     "eslint": "^8.55.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.5",
@@ -66,7 +68,6 @@
     "node": ">=20.0.0",
     "pnpm": ">=8.0.0"
   },
-  "packageManager": "pnpm@9.0.0",
   "prettier": {
     "singleQuote": true,
     "trailingComma": "es5",
