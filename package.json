@@ -2,7 +2,7 @@
   "name": "bluesail-costa-brava",
   "version": "2.0.0",
   "private": true,
-  "description": "Bluesail Costa Brava \u2014 Catamaran tours, private charters & VIP boat parties. Modular, accessible, multi-language.",
+  "description": "Bluesail Costa Brava — Catamaran tours, private charters & VIP boat parties. Modular, accessible, multi-language.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -32,6 +32,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "three": "0.187.0",
+    "zod": "^4.6.7",
     "zustand": "4.4.7"
   },
   "devDependencies": {
