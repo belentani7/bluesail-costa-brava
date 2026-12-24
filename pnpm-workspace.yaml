@@ -1,2 +1,8 @@
 packages:
   - '.'
+
+allowBuilds:
+  esbuild: true
+
+overrides:
+  zustand: 4.4.7

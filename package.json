@@ -101,10 +101,5 @@
       "targetFPS": 60
     }
   },
-  "pnpm": {
-    "overrides": {
-      "zustand": "4.4.7"
-    }
-  },
   "license": "UNLICENSED"
 }
