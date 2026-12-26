@@ -10,9 +10,9 @@ const values = {
     'Arrastra para rotar el catamarán 360° · Pasa el cursor sobre el mar para crear estelas',
     'Vista Aérea Costa Brava', 'Redes de Proa & Solárium', 'Cubierta, Bar & Tobogán', 'Puente & Velamen',
     'Navegación Real & Ambiente a Bordo', '4 Embarcaciones para cada Travesía o Celebración',
-    'Travesías a vela por las calas turquesa de la Costa Brava',
+    'Elige tu barco y prepara tu salida desde Blanes',
     'Embarca en Blanes, Fenals, Lloret o Tossa de Mar a bordo del Maxi Catamarán Sensation. Redes suspendidas sobre el mar, tobogán acuático en popa, barbacoa mediterránea y fondeo en calas cristalinas.',
-    'Reservar Plaza · 48€ Adulto / 22€ Niño',
+    'Configurar mi salida',
   ],
   CA: [
     'Catamarà Costa Brava', 'Comiats Costa Brava', 'Assistent IA Núria',
