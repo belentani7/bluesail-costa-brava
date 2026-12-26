@@ -5,14 +5,14 @@ import '@testing-library/jest-dom';
 import { vi } from 'vitest';
 
 // Mock de ResizeObserver (necesario para algunos componentes)
-global.ResizeObserver = class ResizeObserver {
+globalThis.ResizeObserver = class ResizeObserver {
   observe() {}
   unobserve() {}
   disconnect() {}
 };
 
 // Mock de IntersectionObserver
-global.IntersectionObserver = class IntersectionObserver {
+globalThis.IntersectionObserver = class IntersectionObserver {
   root: Element | null = null;
   rootMargin: string = '';
   thresholds: ReadonlyArray<number> = [];
@@ -40,11 +40,11 @@ Object.defineProperty(window, 'matchMedia', {
 });
 
 // Mock de requestAnimationFrame
-global.requestAnimationFrame = vi.fn((cb: FrameRequestCallback) => setTimeout(cb, 16) as unknown as number);
-global.cancelAnimationFrame = vi.fn((id: number) => clearTimeout(id));
+globalThis.requestAnimationFrame = vi.fn((cb: FrameRequestCallback) => setTimeout(cb, 16) as unknown as number);
+globalThis.cancelAnimationFrame = vi.fn((id: number) => clearTimeout(id));
 
 // Mock de crypto.randomUUID
-Object.defineProperty(global, 'crypto', {
+Object.defineProperty(globalThis, 'crypto', {
   value: {
     randomUUID: () => 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
       const r = Math.random() * 16 | 0;
